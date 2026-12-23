@@ -1,0 +1,4959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f8">
+<title>人工智能通识A · 题库练习</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{
+  --navy:#1f3b73;--blue:#3f6fd1;--green:#15803d;--greenbg:#eafaf0;--red:#be1d24;--redbg:#fdeeee;
+  --bg:#f2f4f8;--card:#fff;--text:#1b2431;--muted:#6b7a90;--line:#e3e8f0;--soft:#f1f4fa;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 28px;min-height:100vh}
+.screen{display:none}.screen.active{display:block}
+/* home */
+.hero{padding:34px 4px 16px}
+.hero h1{margin:0;font-size:27px;letter-spacing:.5px;color:var(--navy);font-weight:800}
+.hero .sub{margin:6px 0 0;color:var(--muted);font-size:13.5px;letter-spacing:.3px}
+.hero .stat{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#e8eefb;color:var(--navy);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.chip.plain{background:#e9edf3;color:#4b5b72}
+.resume{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:var(--navy);color:#fff;border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:600;margin:4px 0 14px;box-shadow:0 6px 16px rgba(31,59,115,.18)}
+.resume span.go{font-weight:500;opacity:.9;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;border:0;background:var(--card);border-radius:16px;padding:14px 14px 12px;text-align:left;box-shadow:0 2px 10px rgba(25,45,80,.05);display:flex;flex-direction:column;gap:2px}
+.card:active{transform:scale(.985)}
+.card .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-bottom:8px}
+.ic-a{background:#e7eefc;color:#2b57a8}.ic-b{background:#e6f6ec;color:#1b7a43}.ic-c{background:#fdeee4;color:#b45309}.ic-d{background:#efe9fb;color:#5b3fb5}
+.card b{font-size:16px;font-weight:700}
+.card i{font-style:normal;color:var(--muted);font-size:12px}
+.card .bar{display:block;height:3px;background:#edf0f6;border-radius:2px;margin-top:9px;overflow:hidden}
+.card .bar span{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}
+.list{margin-top:12px;background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(25,45,80,.05);overflow:hidden}
+.row{width:100%;border:0;background:none;display:flex;align-items:center;gap:10px;padding:15px 16px;font-size:15px;text-align:left;border-bottom:1px solid #f0f3f8}
+.row:last-child{border-bottom:0}
+.row i{font-style:normal;margin-left:auto;color:var(--muted);font-size:13px}
+.row em{font-style:normal;color:#a3afc0;font-size:19px;line-height:1}
+.row:active{background:#f7f9fc}
+.foot{text-align:center;color:#95a2b5;font-size:12px;margin:18px 0 0}
+/* topbar */
+.qbar{display:flex;align-items:center;gap:8px;padding:16px 0 10px}
+.ibtn{border:0;background:var(--card);width:36px;height:36px;border-radius:11px;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(25,45,80,.06);color:#334155;flex:0 0 auto}
+.ibtn:active{background:#eef2f8}
+.qmeta{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.qmeta b{font-size:15px;font-weight:700}
+.qmeta span{font-size:12px;color:var(--muted);margin-top:2px}
+.star{font-size:18px;color:#a3afc0}.star.on{color:#f0a020}
+/* progress */
+.pbar{height:4px;border-radius:3px;background:#e4e9f1;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--blue);border-radius:3px;transition:width .25s ease}
+/* question */
+.qcard{margin-top:14px;background:var(--card);border-radius:18px;padding:16px 15px 16px;box-shadow:0 2px 12px rgba(25,45,80,.06)}
+.qtag{display:flex;gap:6px;margin-bottom:9px}
+.qtag span{font-size:11.5px;color:#4e6aa3;background:#edf2fb;border-radius:6px;padding:2px 8px;font-weight:600}
+.qtag span.dim{color:#7a8798;background:#f1f3f7}
+.qtext{font-size:16.5px;line-height:1.78;font-weight:600;letter-spacing:.2px;word-break:break-word}
+.qtext .blank{color:var(--blue);letter-spacing:1px}
+/* options */
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:11px 12px;font-size:15px;line-height:1.55;transition:border-color .15s,background .15s}
+.opt .k{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--navy);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt:hover{border-color:#b9c9e8}
+.opt.right{border-color:#1a9a55;background:var(--greenbg)}
+.opt.right .k{background:#1a9a55;color:#fff}
+.opt.wrong{border-color:#d6444a;background:var(--redbg)}
+.opt.wrong .k{background:#d6444a;color:#fff}
+.opt.dim{opacity:.55}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.jbtn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 8px;font-size:16.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.jbtn .sym{font-size:19px}
+.jbtn:hover{border-color:#b9c9e8}
+.jbtn.right{border-color:#1a9a55;background:var(--greenbg);color:var(--green)}
+.jbtn.wrong{border-color:#d6444a;background:var(--redbg);color:var(--red)}
+.jbtn.dim{opacity:.5}
+.jbtn.right .sym,.jbtn.wrong .sym{font-weight:800}
+/* fill */
+.fillbox{margin-top:16px;display:flex;gap:9px}
+.fillbox input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;font-size:16px;outline:none;background:#fff;font-family:inherit}
+.fillbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(63,111,209,.12)}
+.fillbox input:disabled{background:#f7f8fb;color:#334155}
+.fillbox button{border:0;background:var(--navy);color:#fff;border-radius:13px;padding:0 18px;font-size:15px;font-weight:700}
+.fillbox button:disabled{opacity:.45}
+.hint{font-size:12px;color:#93a0b2;margin-top:7px}
+/* feedback */
+.fb{margin-top:14px;border-radius:13px;padding:11px 13px;font-size:14.5px;line-height:1.6}
+.fb.ok{background:var(--greenbg);color:#12643a;border:1px solid #c7ecd6}
+.fb.bad{background:var(--redbg);color:#9b1c22;border:1px solid #f5c9cb}
+.fb .t{font-weight:800;font-size:15px;margin-right:8px}
+.fb .ans{font-weight:700}
+.fb .ans small{font-weight:600;opacity:.8;margin-right:4px}
+.fb .exp{margin-top:4px;font-weight:500;color:#3b4a5f}
+/* footer */
+.qfoot{margin-top:12px}
+.next{width:100%;border:0;background:var(--navy);color:#fff;border-radius:15px;padding:14px;font-size:16px;font-weight:700;box-shadow:0 6px 16px rgba(31,59,115,.2)}
+.next:active{transform:scale(.99)}
+.autobar{height:3px;border-radius:2px;background:#e3e8f0;overflow:hidden;margin-bottom:9px}
+.autobar i{display:block;height:100%;width:0;background:var(--blue)}
+.autotip{font-size:12px;color:var(--muted);text-align:center;margin:0 0 8px}
+/* chapters */
+.chlist{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.chcard{width:100%;border:0;text-align:left;background:var(--card);border-radius:15px;padding:14px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
+.chcard .num{width:38px;height:38px;border-radius:11px;background:#e9eefb;color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.chcard b{font-size:15px;display:block}
+.chcard i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.chcard em{margin-left:auto;font-style:normal;color:#a3afc0;font-size:19px}
+.chcard .bar{display:block;height:3px;background:#edf0f6;border-radius:2px;margin-top:7px;overflow:hidden;width:100%}
+.chcard .bar span{display:block;height:100%;background:var(--blue);width:0}
+.chcard .grow{flex:1;min-width:0}
+/* done */
+.done{margin-top:26px;background:var(--card);border-radius:20px;padding:30px 22px;text-align:center;box-shadow:0 2px 14px rgba(25,45,80,.06)}
+.done .big{width:62px;height:62px;border-radius:50%;background:#e7eefc;color:var(--navy);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done h2{margin:0 0 4px;font-size:20px;color:var(--navy)}
+.done p{margin:0;color:var(--muted);font-size:14px}
+.done .nums{display:flex;justify-content:center;gap:28px;margin:20px 0 22px}
+.done .nums div b{display:block;font-size:24px;color:var(--navy);font-weight:800;line-height:1.2}
+.done .nums div i{font-style:normal;font-size:12px;color:var(--muted)}
+.done .btns{display:flex;flex-direction:column;gap:10px}
+.ghost{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:14px;padding:13px;font-size:15px;font-weight:700}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.mask.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:8px 18px 24px;box-shadow:0 -8px 30px rgba(15,23,42,.18);animation:up .2s ease}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{margin:18px 4px 10px;font-size:16px;text-align:center;color:var(--navy)}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;border-bottom:1px solid #f0f3f8}
+.srow:last-of-type{border-bottom:0}
+.srow .lbl{font-size:15px;font-weight:600}
+.srow .desc{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.sw{position:relative;width:46px;height:27px;flex:0 0 auto}
+.sw input{display:none}
+.sw i{position:absolute;inset:0;background:#d6dde8;border-radius:999px;transition:.18s}
+.sw i:after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked + i{background:#2f9e63}
+.sw input:checked + i:after{left:22px}
+.seg{display:flex;gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 11px;font-size:13px;color:#4b5b72}
+.seg button.on{border-color:var(--navy);color:var(--navy);background:#eef3fc;font-weight:700}
+.danger{width:100%;margin-top:12px;border:1.5px solid #f3c9cb;background:#fff;color:#b91c1c;border-radius:12px;padding:12px;font-size:14px;font-weight:600}
+.close{width:100%;margin-top:10px;border:0;background:var(--navy);color:#fff;border-radius:13px;padding:13px;font-size:15px;font-weight:700}
+/* toast */
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(8px);background:rgba(20,30,45,.9);color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.2s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:360px){.qtext{font-size:15.5px}.card b{font-size:15px}}
+/* --- 2026-12-23 additions --- */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:16px 4px 5px}
+.sechead span{font-size:14.5px;font-weight:700;color:#26364f}
+.sechead i{font-style:normal;font-size:11.5px;color:#93a0b2}
+.sess{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;background:var(--card);border-radius:13px;padding:9px 10px;font-size:13px;color:var(--muted);box-shadow:0 1px 8px rgba(25,45,80,.05)}
+.sess .sl{font-weight:700;color:var(--navy);margin-right:3px}
+.sess b{color:var(--navy);font-size:14px;font-weight:800;margin-left:1px}
+.sess .sd{color:#c3ccd9}
+/* big questions */
+.bigtabs{display:flex;gap:3px;background:#e5eaf3;border-radius:12px;padding:3px;margin-top:2px}
+.bigtabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 4px;font-size:14px;color:#4b5b72;font-weight:600}
+.bigtabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(25,45,80,.1)}
+.biglist{margin-top:4px}
+.bigcard{background:var(--card);border-radius:16px;padding:14px 15px 13px;margin-top:11px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
+.bq{font-size:15.5px;line-height:1.75;font-weight:600;color:#1b2431;word-break:break-word}
+.bq .bn{color:var(--navy);font-weight:800;margin-right:1px}
+.bqp{margin:5px 0 0;font-size:14.5px;line-height:1.7;color:#2b394d}
+.ba{margin-top:11px;background:#f6f8fc;border-left:3px solid #4a77d4;border-radius:2px 12px 12px 2px;padding:9px 12px 10px}
+.batag{font-size:11.5px;font-weight:800;color:#3f6fd1;letter-spacing:.4px;margin-bottom:2px}
+.bap{margin:2px 0;font-size:13.8px;line-height:1.72;color:#263243;word-break:break-word}
+.bap b{color:var(--navy);font-weight:700}
+.bap.ind{padding-left:.7em}
+.bap.mono{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:13px}
+.btable{border-collapse:collapse;margin:7px 0 4px;font-size:12.5px}
+.btable th,.btable td{border:1px solid #cdd7e6;padding:3px 9px;text-align:center;min-width:34px}
+.btable th{background:#e9effa;color:var(--navy);font-weight:700}
+/* settings clear */
+.srow.col{display:block}
+.clear-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.clear-grid button{border:1.5px solid #e3e8f0;background:#fff;border-radius:9px;padding:6px 11px;font-size:12.5px;color:#4b5b72;font-weight:600}
+.clear-grid button:active{background:#fdeeee;border-color:#f1c1c3;color:#b91c1c}
+
+.rbar{width:64px;height:4px;background:#edf0f6;border-radius:2px;overflow:hidden;margin-left:auto}
+.rbar span{display:block;height:100%;background:#3f6fd1;width:0}
+.bigrow i{margin-left:8px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 首页 -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>人工智能通识A</h1>
+          <p class="sub">题库练习 · 单选 / 判断 / 填空 / 大题</p>
+        </div>
+        <button id="gearBtn" class="ibtn" aria-label="设置" style="margin-top:8px">⚙</button>
+      </div>
+      <div class="stat" id="homeStat"></div>
+    </div>
+    <button id="resumeBtn" class="resume" hidden></button>
+    <div class="grid">
+      <button class="card" data-mode="single">
+        <span class="ic ic-a">A</span><b>单选题</b><i id="i_single"></i>
+        <em class="bar"><span id="bar_single"></span></em>
+      </button>
+      <button class="card" data-mode="judge">
+        <span class="ic ic-b">✓</span><b>判断题</b><i id="i_judge"></i>
+        <em class="bar"><span id="bar_judge"></span></em>
+      </button>
+      <button class="card" data-mode="fill">
+        <span class="ic ic-c">✎</span><b>填空题</b><i id="i_fill"></i>
+        <em class="bar"><span id="bar_fill"></span></em>
+      </button>
+      <button class="card" data-mode="random">
+        <span class="ic ic-d">⇄</span><b>随机抽题</b><i>20 单选 · 10 判断 · 5 填空</i>
+        <em class="bar"><span></span></em>
+      </button>
+    </div>
+    <div class="list">
+      <button class="row" data-mode="chapter"><span>按章节练习</span><i>8 章</i><em>›</em></button>
+      <button class="row" data-mode="wrong"><span>错题本</span><i id="cWrong">0 题</i><em>›</em></button>
+      <button class="row" data-mode="fav"><span>收藏</span><i id="cFav">0 题</i><em>›</em></button>
+    </div>
+    <div class="sechead"><span>大题 · 直接看答案</span><i>简答 / 计算 / 应用</i></div>
+    <div class="list">
+      <button class="row bigrow" data-big="short"><span>简答题</span><span class="rbar"><span id="bb_short"></span></span><i id="ib_short">已看 0 / 50</i><em>›</em></button>
+      <button class="row bigrow" data-big="calc"><span>计算题</span><span class="rbar"><span id="bb_calc"></span></span><i id="ib_calc">已看 0 / 27</i><em>›</em></button>
+      <button class="row bigrow" data-big="app"><span>应用题</span><span class="rbar"><span id="bb_app"></span></span><i id="ib_app">已看 0 / 19</i><em>›</em></button>
+    </div>
+    <p class="foot">共 475 题（客观题 379 · 大题 96）· 无需登录 · 记录仅保存在本机浏览器</p>
+  </section>
+
+  <!-- 章节 -->
+  <section id="chapters" class="screen">
+    <div class="qbar">
+      <button id="backCh" class="ibtn" aria-label="返回">←</button>
+      <div class="qmeta"><b>按章节练习</b><span>每章包含单选、判断、填空</span></div>
+      <span style="width:36px"></span>
+    </div>
+    <div id="chlist" class="chlist"></div>
+    <p class="foot">练习顺序：单选 → 判断 → 填空</p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="screen">
+    <div class="qbar">
+      <button id="qBack" class="ibtn" aria-label="返回首页">←</button>
+      <div class="qmeta"><b id="qMode"></b><span id="qCnt"></span></div>
+      <button id="starBtn" class="ibtn star" aria-label="收藏">☆</button>
+    </div>
+    <div class="pbar"><span id="pfill"></span></div>
+    <div class="qcard">
+      <div class="qtag"><span id="qType"></span><span id="qCh" class="dim"></span></div>
+      <div id="qBody"></div>
+      <div id="qOpts" class="opts"></div>
+      <div id="qInputWrap" class="fillbox" hidden>
+        <input id="qInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="输入答案">
+        <button id="qSubmit" type="button">提交</button>
+      </div>
+      <div id="qInputHint" class="hint" hidden>多个空可用“；”或空格隔开，按回车提交</div>
+      <div id="fb" class="fb" hidden></div>
+    </div>
+    <div class="sess">
+      <span class="sl">本轮</span>
+      <span>对 <b id="sOk">0</b></span><span class="sd">·</span>
+      <span>错 <b id="sBad">0</b></span><span class="sd">·</span>
+      <span>正确率 <b id="sRate">—</b></span>
+    </div>
+    <div class="qfoot">
+      <p id="autotip" class="autotip" hidden>即将自动进入下一题…</p>
+      <div id="autobar" class="autobar" hidden><i id="autofill"></i></div>
+      <button id="nextBtn" class="next" hidden>下一题</button>
+    </div>
+  </section>
+
+  <!-- 大题 -->
+  <section id="big" class="screen">
+    <div class="qbar">
+      <button id="bigBack" class="ibtn" aria-label="返回首页">←</button>
+      <div class="qmeta"><b id="bigTitle">简答题</b><span id="bigCnt"></span></div>
+      <span style="width:36px"></span>
+    </div>
+    <div id="bigTabs" class="bigtabs">
+      <button type="button" data-ty="short">简答题</button>
+      <button type="button" data-ty="calc">计算题</button>
+      <button type="button" data-ty="app">应用题</button>
+    </div>
+    <div id="bigList" class="biglist"></div>
+    <p class="foot">题目与答案对照阅读 · 不显示对错</p>
+  </section>
+
+  <!-- 完成 -->
+  <section id="done" class="screen">
+    <div class="done">
+      <div class="big">✓</div>
+      <h2 id="doneTitle">本轮完成</h2>
+      <p id="doneSub"></p>
+      <div class="nums">
+        <div><b id="dnTotal">0</b><i>本轮作答题数</i></div>
+        <div><b id="dnOk">0</b><i>答对</i></div>
+        <div><b id="dnRate">—</b><i>正确率</i></div>
+      </div>
+      <div class="btns">
+        <button id="againBtn" class="next">再来一轮</button>
+        <button id="homeBack" class="ghost">回到首页</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 设置 -->
+<div id="mask" class="mask">
+  <div class="sheet">
+    <h3>设置</h3>
+    <div class="srow">
+      <div><div class="lbl">答完自动下一题</div><div class="desc">关闭后需点击“下一题”或按回车翻页</div></div>
+      <label class="sw"><input id="swAuto" type="checkbox"><i></i></label>
+    </div>
+    <div class="srow">
+      <div><div class="lbl">停留时长</div><div class="desc">显示答案后自动翻页的等待时间</div></div>
+      <div id="segDelay" class="seg">
+        <button type="button" data-d="600">0.6s</button>
+        <button type="button" data-d="900">0.9s</button>
+        <button type="button" data-d="1200">1.2s</button>
+        <button type="button" data-d="1800">1.8s</button>
+      </div>
+    </div>
+    <div class="srow col">
+      <div><div class="lbl">清除某个模块的进度</div><div class="desc">只清所选模块，不影响其他模块</div></div>
+      <div id="clearGrid" class="clear-grid">
+        <button type="button" data-clear="single">单选题</button>
+        <button type="button" data-clear="judge">判断题</button>
+        <button type="button" data-clear="fill">填空题</button>
+        <button type="button" data-clear="short">简答题</button>
+        <button type="button" data-clear="calc">计算题</button>
+        <button type="button" data-clear="app">应用题</button>
+        <button type="button" data-clear="wrong">错题本</button>
+        <button type="button" data-clear="fav">收藏</button>
+      </div>
+    </div>
+    <button id="resetAll" class="danger">清空全部学习记录</button>
+    <button id="closeSet" class="close">完成</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>window.__QUIZ__=[
+{
+"id": "s1",
+"ty": "single",
+"ch": 1,
+"no": 1,
+"q": "人工智能正式成为一门独立学科的标志是（ ）",
+"opts": [
+"1948 年图灵发表《智能机器》报告",
+"1956 年达特茅斯会议召开",
+"2012 年AlexNet 在ImageNet 竞赛夺冠",
+"2016 年AlphaGo 战胜李世石"
+],
+"ans": "B"
+},
+{
+"id": "s2",
+"ty": "single",
+"ch": 1,
+"no": 2,
+"q": "下列不属于人工智能在“智慧农业”中应用场景的是（ ）",
+"opts": [
+"土壤传感器、气候数据与AI 分析结合，推荐适配作物",
+"田间摄像头与无人机航拍结合，AI 识别早期病虫害",
+"传感器实时传输数据，AI 按需控制灌溉施肥设备",
+"智能恒温器根据用户喜好调节家居温度"
+],
+"ans": "D"
+},
+{
+"id": "s3",
+"ty": "single",
+"ch": 1,
+"no": 3,
+"q": "人工智能发展历程中，通常被称为“第三次浪潮”的核心技术基础是（ ）",
+"opts": [
+"符号主义与规则推理",
+"专家系统与知识工程",
+"机器学习、深度学习与神经网络",
+"机械自动化与蒸汽动力"
+],
+"ans": "C"
+},
+{
+"id": "s4",
+"ty": "single",
+"ch": 1,
+"no": 4,
+"q": "下列关于“大模型”的描述，错误的是（ ）",
+"opts": [
+"通常具有大规模参数、复杂结构和较强泛化能力",
+"在数据、算力和模型规模达到一定程度后，可能表现出涌现能力",
+"可作为聊天机器人、智能问答、内容生成等应用的技术基础",
+"大模型只能处理文本数据，无法处理图像、语音等其他类型数据"
+],
+"ans": "D"
+},
+{
+"id": "s5",
+"ty": "single",
+"ch": 1,
+"no": 5,
+"q": "下列设备功能中，最符合“人工智能技术应用”特征的是（ ）",
+"opts": [
+"电饭锅根据物理温控原理自动断电",
+"机械闹钟按设定时间响起",
+"扫地机器人根据环境地图规划清扫路径",
+"激光打印机按用户指令打印文档"
+],
+"ans": "C"
+},
+{
+"id": "s6",
+"ty": "single",
+"ch": 1,
+"no": 6,
+"q": "图灵测试主要用于讨论（ ）",
+"opts": [
+"机器是否能表现出类似人类的智能行为",
+"计算机硬件是否足够便宜",
+"机器人是否必须具有人的外形",
+"程序运行速度是否达到最快"
+],
+"ans": "A"
+},
+{
+"id": "s7",
+"ty": "single",
+"ch": 1,
+"no": 7,
+"q": "下列关于机器学习、深度学习与人工智能关系的表述，正确的是（ ）",
+"opts": [
+"深度学习等同于全部人工智能",
+"深度学习是机器学习的重要分支，机器学习是人工智能的重要实现路径之一",
+"机器学习与人工智能完全无关",
+"只要会编程就等同于掌握人工智能"
+],
+"ans": "B"
+},
+{
+"id": "s8",
+"ty": "single",
+"ch": 1,
+"no": 8,
+"q": "下列属于人工智能“感知智能”典型任务的是（ ）",
+"opts": [
+"手动填写纸质表格",
+"图像识别与语音识别",
+"人工背诵乘法口诀",
+"关闭教室电灯"
+],
+"ans": "B"
+},
+{
+"id": "s9",
+"ty": "single",
+"ch": 1,
+"no": 9,
+"q": "AlphaGo 击败了人类围棋顶尖选手。这一成果最直接体现了（ ）。",
+"opts": [
+"该系统已能独立完成所有需要人类智能的任务",
+"该系统在特定棋类任务上具有很强的能力",
+"该系统已经具有与人相同的情感和意识",
+"该系统在其他棋类和现实决策中也必然表现优秀"
+],
+"ans": "B"
+},
+{
+"id": "s10",
+"ty": "single",
+"ch": 1,
+"no": 10,
+"q": "学生使用人工智能辅助完成课程调研报告，以下分工最合理的是（ ）",
+"opts": [
+"人工智能确定所有结论，学生只调整排版",
+"人工智能生成参考文献后，学生无需查找原文",
+"学生只提供题目，由人工智能独立承担报告责任",
+"学生确定问题并核验结论，人工智能辅助整理资料和拟写初稿"
+],
+"ans": "D"
+},
+{
+"id": "s11",
+"ty": "single",
+"ch": 1,
+"no": 11,
+"q": "某系统给出了作物病害判断，使用者希望知道“哪些图像特征影响了这个判断”。这一需求主要对应人工智能的（ ）",
+"opts": [
+"可解释性",
+"计算速度",
+"参数规模",
+"界面美观程度"
+],
+"ans": "A"
+},
+{
+"id": "s12",
+"ty": "single",
+"ch": 1,
+"no": 12,
+"q": "开发农业人工智能系统时，农业专家参与界定病害类别、核查样本标注和评价实际效果，主要说明（ ）",
+"opts": [
+"只要引入领域专家，就不再需要计算机技术",
+"领域知识仅在系统完成后才有作用",
+"跨学科知识对人工智能的实际应用具有重要作用",
+"人工智能系统必须完全采用人工编写的规则"
+],
+"ans": "C"
+},
+{
+"id": "s13",
+"ty": "single",
+"ch": 1,
+"no": 13,
+"q": "某识别系统的训练图片全部来自晴天，部署后在雨天表现较差。关于改进方向，以下认识最合理的是（ ）",
+"opts": [
+"只需更换速度更快的处理器，就能补足雨天经验",
+"应检查训练数据是否覆盖雨天，并结合模型和算力改进",
+"增加模型参数必然能消除天气变化的影响",
+"只要晴天准确率足够高，就无需评价雨天表现"
+],
+"ans": "B"
+},
+{
+"id": "s14",
+"ty": "single",
+"ch": 1,
+"no": 14,
+"q": "手机把一段普通话录音转换成文字，主要使用的人工智能技术是（ ）。",
+"opts": [
+"语音识别",
+"机器翻译",
+"目标检测",
+"图像分割"
+],
+"ans": "A"
+},
+{
+"id": "s15",
+"ty": "single",
+"ch": 1,
+"no": 15,
+"q": "博物馆根据观众描述生成一幅展览海报草图，这项应用主要属于（ ）。",
+"opts": [
+"数值回归",
+"数据去重",
+"图像生成",
+"身份认证"
+],
+"ans": "C"
+},
+{
+"id": "s16",
+"ty": "single",
+"ch": 1,
+"no": 16,
+"q": "比较两套校园失物识别系统时，测试照片应优先选择（ ）。",
+"opts": [
+"只含最清楚的物品照片",
+"与实际使用条件接近的多类照片",
+"只含开发人员提供的成功案例",
+"只含已经用于训练的照片"
+],
+"ans": "B"
+},
+{
+"id": "s17",
+"ty": "single",
+"ch": 1,
+"no": 17,
+"q": "在农业人工智能项目中，“判断叶片是否患病”和“预测下周产量”分别需要什么形式的输 出？",
+"opts": [
+"均输出类别",
+"均输出连续数值",
+"前者连续数值，后者类别",
+"前者类别，后者连续数值"
+],
+"ans": "D"
+},
+{
+"id": "s18",
+"ty": "single",
+"ch": 2,
+"no": 18,
+"q": "在人脸识别任务中，一张用户的照片属于（ ）",
+"opts": [
+"特征",
+"样本",
+"标签",
+"模型"
+],
+"ans": "B"
+},
+{
+"id": "s19",
+"ty": "single",
+"ch": 2,
+"no": 19,
+"q": "下列哪项不属于特征工程的主要步骤？（ ）",
+"opts": [
+"特征提取",
+"特征选择",
+"模型训练",
+"降维"
+],
+"ans": "C"
+},
+{
+"id": "s20",
+"ty": "single",
+"ch": 2,
+"no": 20,
+"q": "标签在机器学习中通常表示（ ）",
+"opts": [
+"输入变量",
+"要预测的目标",
+"模型结构",
+"优化算法"
+],
+"ans": "B"
+},
+{
+"id": "s21",
+"ty": "single",
+"ch": 2,
+"no": 21,
+"q": "以下哪项是模型的数学本质？（ ）",
+"opts": [
+"建立一个数据集",
+"学习一个映射函数Y=f(X)",
+"设计一个损失函数",
+"基于梯度下降方法优化模型"
+],
+"ans": "B"
+},
+{
+"id": "s22",
+"ty": "single",
+"ch": 2,
+"no": 22,
+"q": "训练集的主要作用是（ ）",
+"opts": [
+"评估模型最终性能",
+"学习模型参数",
+"只用于测试泛化能力",
+"只用于人工标注数据"
+],
+"ans": "B"
+},
+{
+"id": "s23",
+"ty": "single",
+"ch": 2,
+"no": 23,
+"q": "测试集主要用于（ ）",
+"opts": [
+"训练模型",
+"调整超参数",
+"评估模型泛化能力",
+"提取训练特征"
+],
+"ans": "C"
+},
+{
+"id": "s24",
+"ty": "single",
+"ch": 2,
+"no": 24,
+"q": "以下哪个样本子集通常用于优化超参数？（ ）",
+"opts": [
+"训练集",
+"验证集",
+"测试集",
+"全部数据直接混用"
+],
+"ans": "B"
+},
+{
+"id": "s25",
+"ty": "single",
+"ch": 2,
+"no": 25,
+"q": "以下哪个样本子集用于优化模型参数？（ ）",
+"opts": [
+"训练集",
+"验证集",
+"测试集",
+"以上三者均可"
+],
+"ans": "A"
+},
+{
+"id": "s26",
+"ty": "single",
+"ch": 2,
+"no": 26,
+"q": "下列哪种学习任务不需要提供样本标签？（ ）",
+"opts": [
+"监督学习",
+"无监督学习",
+"半监督学习",
+"有标签分类"
+],
+"ans": "B"
+},
+{
+"id": "s27",
+"ty": "single",
+"ch": 2,
+"no": 27,
+"q": "人脸识别中判断“是否机主”的任务属于（ ）",
+"opts": [
+"回归任务",
+"聚类任务",
+"分类任务",
+"降维任务"
+],
+"ans": "C"
+},
+{
+"id": "s28",
+"ty": "single",
+"ch": 2,
+"no": 28,
+"q": "交叉熵损失通常用于（ ）",
+"opts": [
+"回归问题",
+"聚类中心更新",
+"分类问题",
+"数据压缩问题"
+],
+"ans": "C"
+},
+{
+"id": "s29",
+"ty": "single",
+"ch": 2,
+"no": 29,
+"q": "梯度下降算法中，控制每次参数更新步长的是（ ）",
+"opts": [
+"损失函数",
+"学习率",
+"标签",
+"样本数量"
+],
+"ans": "B"
+},
+{
+"id": "s30",
+"ty": "single",
+"ch": 2,
+"no": 30,
+"q": "以下哪项是模型自动学习得到的？（ ）",
+"opts": [
+"学习率",
+"批量大小",
+"模型参数",
+"训练轮数"
+],
+"ans": "C"
+},
+{
+"id": "s31",
+"ty": "single",
+"ch": 2,
+"no": 31,
+"q": "下列哪项属于人工预设的超参数？（ ）",
+"opts": [
+"模型权重",
+"偏置项",
+"学习率",
+"预测概率"
+],
+"ans": "C"
+},
+{
+"id": "s32",
+"ty": "single",
+"ch": 2,
+"no": 32,
+"q": "特征工程的主要目的是（ ）",
+"opts": [
+"随机增加数据量",
+"提取对任务有用的关键信息",
+"删除所有标签",
+"替代模型评估"
+],
+"ans": "B"
+},
+{
+"id": "s33",
+"ty": "single",
+"ch": 2,
+"no": 33,
+"q": "下列哪项不属于监督学习任务？（ ）",
+"opts": [
+"人脸识别",
+"房价预测",
+"图像聚类",
+"垃圾邮件分类"
+],
+"ans": "C"
+},
+{
+"id": "s34",
+"ty": "single",
+"ch": 2,
+"no": 34,
+"q": "半监督学习的典型特点是（ ）",
+"opts": [
+"所有样本都有标签",
+"所有样本都没有标签",
+"部分样本有标签，部分样本没有标签",
+"只用于机器人控制"
+],
+"ans": "C"
+},
+{
+"id": "s35",
+"ty": "single",
+"ch": 2,
+"no": 35,
+"q": "损失函数的作用是（ ）",
+"opts": [
+"衡量预测结果与真实值之间的差异",
+"决定样本采集地点",
+"替代训练集",
+"直接输出类别名称"
+],
+"ans": "A"
+},
+{
+"id": "s36",
+"ty": "single",
+"ch": 2,
+"no": 36,
+"q": "平方损失函数常用于（ ）",
+"opts": [
+"分类问题",
+"回归问题",
+"聚类问题",
+"文本分词"
+],
+"ans": "B"
+},
+{
+"id": "s37",
+"ty": "single",
+"ch": 2,
+"no": 37,
+"q": "下列哪项不是监督学习的应用？（ ）",
+"opts": [
+"图像分类",
+"聚类分析",
+"回归预测",
+"垃圾邮件识别"
+],
+"ans": "B"
+},
+{
+"id": "s38",
+"ty": "single",
+"ch": 2,
+"no": 38,
+"q": "分类模型的典型输出是（ ）",
+"opts": [
+"一个连续数值",
+"类别标签或属于各类别的概率",
+"原始像素矩阵",
+"数据库表名"
+],
+"ans": "B"
+},
+{
+"id": "s39",
+"ty": "single",
+"ch": 2,
+"no": 39,
+"q": "回归模型的典型输出是（ ）",
+"opts": [
+"类别标签",
+"连续数值",
+"簇编号集合",
+"真假判断符号"
+],
+"ans": "B"
+},
+{
+"id": "s40",
+"ty": "single",
+"ch": 2,
+"no": 40,
+"q": "聚类模型的典型特点是（ ）",
+"opts": [
+"必须依赖标签",
+"自动发现数据中的相似分组",
+"只预测连续值",
+"只能用于文本翻译"
+],
+"ans": "B"
+},
+{
+"id": "s41",
+"ty": "single",
+"ch": 2,
+"no": 41,
+"q": "机器学习三要素不包括（ ）",
+"opts": [
+"模型",
+"学习准则",
+"优化算法",
+"显示器分辨率"
+],
+"ans": "D"
+},
+{
+"id": "s42",
+"ty": "single",
+"ch": 2,
+"no": 42,
+"q": "优化算法的核心目标通常是（ ）",
+"opts": [
+"最大化训练误差",
+"找到使损失函数最小的参数",
+"删除测试集",
+"把标签转换为图片"
+],
+"ans": "B"
+},
+{
+"id": "s43",
+"ty": "single",
+"ch": 2,
+"no": 43,
+"q": "下列哪项是模型参数？（ ）",
+"opts": [
+"批量大小",
+"迭代次数",
+"神经网络权重",
+"学习率"
+],
+"ans": "C"
+},
+{
+"id": "s44",
+"ty": "single",
+"ch": 2,
+"no": 44,
+"q": "以下哪项任务通常属于无监督学习？（ ）",
+"opts": [
+"房价预测",
+"邮件是否为垃圾邮件分类",
+"用户分群",
+"手写数字识别"
+],
+"ans": "C"
+},
+{
+"id": "s45",
+"ty": "single",
+"ch": 2,
+"no": 45,
+"q": "相对于传统机器学习，深度学习的主要优势是（ ）",
+"opts": [
+"一定不需要数据",
+"完全没有训练成本",
+"能够自动学习特征并处理高维复杂数据",
+"所有决策过程都完全透明"
+],
+"ans": "C"
+},
+{
+"id": "s46",
+"ty": "single",
+"ch": 2,
+"no": 46,
+"q": "深度学习的缺点不包括（ ）",
+"opts": [
+"训练成本高",
+"可解释性较差",
+"依赖大量高质量数据",
+"无法处理非线性关系"
+],
+"ans": "D"
+},
+{
+"id": "s47",
+"ty": "single",
+"ch": 2,
+"no": 47,
+"q": "“人教机器理解数据，特征设计决定模型上限”描述的是（ ）",
+"opts": [
+"表征学习",
+"强化学习",
+"特征工程",
+"半监督学习"
+],
+"ans": "C"
+},
+{
+"id": "s48",
+"ty": "single",
+"ch": 2,
+"no": 48,
+"q": "卷积神经网络（CNN）中池化层的主要作用是（ ）",
+"opts": [
+"专门生成标签",
+"直接输出损失值",
+"增加原始图像分辨率",
+"降维并增强平移不变性"
+],
+"ans": "D"
+},
+{
+"id": "s49",
+"ty": "single",
+"ch": 2,
+"no": 49,
+"q": "神经网络的基本计算单元是（ ）",
+"opts": [
+"树节点",
+"支持向量",
+"神经元",
+"聚类中心"
+],
+"ans": "C"
+},
+{
+"id": "s50",
+"ty": "single",
+"ch": 2,
+"no": 50,
+"q": "线性回归主要假设特征与输出之间存在（ ）",
+"opts": [
+"完全无关系",
+"线性关系",
+"随机噪声关系",
+"文本语义关系"
+],
+"ans": "B"
+},
+{
+"id": "s51",
+"ty": "single",
+"ch": 2,
+"no": 51,
+"q": "多项式回归相比简单线性回归，更适合拟合（ ）",
+"opts": [
+"只能拟合常数",
+"只能处理标签缺失",
+"非线性曲线关系",
+"只能做分类"
+],
+"ans": "C"
+},
+{
+"id": "s52",
+"ty": "single",
+"ch": 2,
+"no": 52,
+"q": "分类模型的核心目标是学习（ ）",
+"opts": [
+"决策边界",
+"数据存储路径",
+"文件压缩格式",
+"屏幕显示规则"
+],
+"ans": "A"
+},
+{
+"id": "s53",
+"ty": "single",
+"ch": 2,
+"no": 53,
+"q": "分类模型中“泛化能力”强调的是（ ）",
+"opts": [
+"模型只记住训练样本",
+"训练误差越大越好",
+"模型能较好预测未见过的新数据",
+"模型不需要测试"
+],
+"ans": "C"
+},
+{
+"id": "s54",
+"ty": "single",
+"ch": 2,
+"no": 54,
+"q": "支持向量机（SVM）最核心的思想是（ ）",
+"opts": [
+"找到最窄的间隔",
+"找到间隔最大的分类超平面",
+"随机划分类别",
+"只统计样本数量"
+],
+"ans": "B"
+},
+{
+"id": "s55",
+"ty": "single",
+"ch": 2,
+"no": 55,
+"q": "逻辑回归虽然名字中有“回归”，但主要用于（ ）",
+"opts": [
+"分类问题",
+"图像压缩",
+"聚类分组",
+"数据库检索"
+],
+"ans": "A"
+},
+{
+"id": "s56",
+"ty": "single",
+"ch": 2,
+"no": 56,
+"q": "逻辑回归中Sigmoid 函数的作用是（ ）",
+"opts": [
+"把概率还原为像素",
+"将线性输出压缩到0 到1 之间表示概率",
+"随机删除特征",
+"计算聚类中心"
+],
+"ans": "B"
+},
+{
+"id": "s57",
+"ty": "single",
+"ch": 2,
+"no": 57,
+"q": "随机森林属于哪类学习思想？（ ）",
+"opts": [
+"单模型学习",
+"无参数统计",
+"集成学习中的Bagging 思想",
+"纯规则系统"
+],
+"ans": "C"
+},
+{
+"id": "s58",
+"ty": "single",
+"ch": 2,
+"no": 58,
+"q": "K-means 聚类需要预先指定（ ）",
+"opts": [
+"簇的数量K",
+"每个样本的真实标签",
+"神经网络层数",
+"输出类别概率"
+],
+"ans": "A"
+},
+{
+"id": "s59",
+"ty": "single",
+"ch": 2,
+"no": 59,
+"q": "K-means 聚类中，每轮迭代通常包括“分配样本”和（ ）",
+"opts": [
+"删除所有中心",
+"人工标注样本",
+"更新簇中心",
+"输出Sigmoid 概率"
+],
+"ans": "C"
+},
+{
+"id": "s60",
+"ty": "single",
+"ch": 2,
+"no": 60,
+"q": "深度学习实现“端到端”建模的含义是（ ）",
+"opts": [
+"人工逐项设计所有特征后再输入模型",
+"从原始输入直接学习到输出结果的映射",
+"完全不需要训练",
+"只使用固定规则"
+],
+"ans": "B"
+},
+{
+"id": "s61",
+"ty": "single",
+"ch": 2,
+"no": 61,
+"q": "传统机器学习在交通拥堵预测案例中的瓶颈不包括（ ）",
+"opts": [
+"依赖人工设计特征",
+"难以处理高维非结构化数据",
+"动态适应性差",
+"天然拥有强大的自动表征能力"
+],
+"ans": "D"
+},
+{
+"id": "s62",
+"ty": "single",
+"ch": 2,
+"no": 62,
+"q": "下列哪项更符合深度学习的“表征学习”特点？（ ）",
+"opts": [
+"专家手工列出所有规则",
+"模型通过多层结构自动提取从低级到高级的特征",
+"不使用任何数据",
+"只依赖固定阈值"
+],
+"ans": "B"
+},
+{
+"id": "s63",
+"ty": "single",
+"ch": 2,
+"no": 63,
+"q": "RNN 主要适合处理（ ）",
+"opts": [
+"完全无顺序的数据",
+"只包含一个像素的数据",
+"序列数据，如时间序列和语言",
+"只用于数据库排序"
+],
+"ans": "C"
+},
+{
+"id": "s64",
+"ty": "single",
+"ch": 2,
+"no": 64,
+"q": "LSTM 用于改进RNN 的关键机制是（ ）",
+"opts": [
+"删除所有状态",
+"门控机制和细胞状态",
+"固定随机输出",
+"只使用线性回归"
+],
+"ans": "B"
+},
+{
+"id": "s65",
+"ty": "single",
+"ch": 2,
+"no": 65,
+"q": "在游戏训练中，系统通过尝试不同动作并依据得分反馈改进策略，而不是为每一步提供标准动作。这最符合（ ）",
+"opts": [
+"将有标签样本用于分类的监督学习",
+"根据样本相似性进行分组的聚类",
+"利用奖励反馈改进行动策略的强化学习",
+"将类别名称转换为数值的特征编码"
+],
+"ans": "C"
+},
+{
+"id": "s66",
+"ty": "single",
+"ch": 2,
+"no": 66,
+"q": "某模型同时利用一张叶片图片和对叶片症状的文字描述进行判断。这最直接体现了（ ）",
+"opts": [
+"多模态学习",
+"仅对图片进行数据增强",
+"将一个数据集划分为两个批次",
+"只使用文字标签的聚类"
+],
+"ans": "A"
+},
+{
+"id": "s67",
+"ty": "single",
+"ch": 2,
+"no": 67,
+"q": "先采用已在大量图像上训练过的模型，再用少量本地作物图片调整模型，使其适应新的识别任务。这一做法属于（ ）",
+"opts": [
+"每次预测时重新训练全部历史任务",
+"将测试标签作为模型的输入特征",
+"完全不利用已有模型的从零训练",
+"利用预训练模型进行迁移学习"
+],
+"ans": "D"
+},
+{
+"id": "s68",
+"ty": "single",
+"ch": 2,
+"no": 68,
+"q": "关于深度学习模型与深度学习框架，以下对应关系正确的是（ ）",
+"opts": [
+"PyTorch 是卷积神经网络的一种层结构",
+"CNN 是模型类型，PyTorch 是实现和训练模型的框架",
+"TensorFlow 是一种类别标签编码方法",
+"RNN 与PyTorch 都表示同一种神经网络结构"
+],
+"ans": "B"
+},
+{
+"id": "s69",
+"ty": "single",
+"ch": 2,
+"no": 69,
+"q": "神经网络在多个线性变换之间加入非线性激活函数，主要是为了（ ）",
+"opts": [
+"保证每个训练样本都只有一个特征",
+"把所有任务都转换为线性回归",
+"增强模型对复杂非线性关系的表达能力",
+"免除训练时对数据质量的要求"
+],
+"ans": "C"
+},
+{
+"id": "s70",
+"ty": "single",
+"ch": 2,
+"no": 70,
+"q": "用面积、楼层、房龄预测房价时，哪一项是本任务的标签？",
+"opts": [
+"房屋面积",
+"所在楼层",
+"房龄",
+"房价"
+],
+"ans": "D"
+},
+{
+"id": "s71",
+"ty": "single",
+"ch": 2,
+"no": 71,
+"q": "某分类模型把几乎所有训练样本都预测错误。首先应检查（ ）。",
+"opts": [
+"测试集是否足够大",
+"标签和输入是否对应，训练过程是否正常",
+"是否增加展示动画",
+"是否删除验证集"
+],
+"ans": "B"
+},
+{
+"id": "s72",
+"ty": "single",
+"ch": 2,
+"no": 72,
+"q": "把同一房屋的两份近乎相同记录分别放进训练集和测试集，主要会造成（ ）。",
+"opts": [
+"测试结果容易高估模型对新房屋的预测能力",
+"模型自动变成聚类模型",
+"输入特征数量自动减少",
+"回归任务变成分类任务"
+],
+"ans": "A"
+},
+{
+"id": "s73",
+"ty": "single",
+"ch": 2,
+"no": 73,
+"q": "以下哪种处理最符合半监督学习？",
+"opts": [
+"只用有标签数据训练",
+"只按相似性分组",
+"结合少量有标签数据和大量无标签数据训练",
+"根据游戏得分选择动作"
+],
+"ans": "C"
+},
+{
+"id": "s74",
+"ty": "single",
+"ch": 3,
+"no": 74,
+"q": "计算机视觉的定义是什么？",
+"opts": [
+"让机器通过文本理解世界的能力",
+"让机器通过图像或视频理解视觉信息，模拟人类“看懂”世界的能力",
+"让机器通过声音处理数据的能力",
+"让机器通过触摸感知环境的能力"
+],
+"ans": "B"
+},
+{
+"id": "s75",
+"ty": "single",
+"ch": 3,
+"no": 75,
+"q": "图像数字化需要经过哪些主要步骤？",
+"opts": [
+"采样和量化",
+"裁剪和旋转",
+"翻转和缩放",
+"颜色扰动和变形"
+],
+"ans": "A"
+},
+{
+"id": "s76",
+"ty": "single",
+"ch": 3,
+"no": 76,
+"q": "采样决定了图像的什么特性？",
+"opts": [
+"色彩层次",
+"精细程度（清晰度）",
+"深度值",
+"图像文件格式"
+],
+"ans": "B"
+},
+{
+"id": "s77",
+"ty": "single",
+"ch": 3,
+"no": 77,
+"q": "池化层的主要作用是什么？",
+"opts": [
+"增加特征图的尺寸",
+"压缩特征图尺寸并保留重要特征",
+"提取边缘特征",
+"进行颜色扰动"
+],
+"ans": "B"
+},
+{
+"id": "s78",
+"ty": "single",
+"ch": 3,
+"no": 78,
+"q": "感受野（Receptive Field）是指什么？",
+"opts": [
+"卷积核的大小",
+"某一层特征图上的一个像素点对应输入图像上的区域大小",
+"图像的分辨率",
+"池化层的输出尺寸"
+],
+"ans": "B"
+},
+{
+"id": "s79",
+"ty": "single",
+"ch": 3,
+"no": 79,
+"q": "目标检测的任务是什么？",
+"opts": [
+"将图像分配到预定义类别",
+"识别图像中特定目标的位置并确定其类别",
+"连续定位视频序列中的目标轨迹",
+"把图像分成互不重叠的区域"
+],
+"ans": "B"
+},
+{
+"id": "s80",
+"ty": "single",
+"ch": 3,
+"no": 80,
+"q": "过拟合（Overfitting）是指什么？",
+"opts": [
+"模型在训练集上表现差",
+"模型在训练集上表现好，但在新数据上泛化差",
+"模型参数量过少",
+"模型学习速度过快"
+],
+"ans": "B"
+},
+{
+"id": "s81",
+"ty": "single",
+"ch": 3,
+"no": 81,
+"q": "深度学习是机器学习的一个子领域，其特点是（ ）",
+"opts": [
+"使用多层神经网络自动学习数据特征",
+"使用多元回归模型",
+"使用复杂的聚类算法",
+"使用随机森林模型"
+],
+"ans": "A"
+},
+{
+"id": "s82",
+"ty": "single",
+"ch": 3,
+"no": 82,
+"q": "深度学习中的卷积神经网络（CNN）主要用于处理（ ）",
+"opts": [
+"图像数据",
+"文本数据",
+"时序数据",
+"图像和文本数据"
+],
+"ans": "A"
+},
+{
+"id": "s83",
+"ty": "single",
+"ch": 3,
+"no": 83,
+"q": "关于卷积神经网络，以下说法不正确的是（ ）",
+"opts": [
+"常见池化层有最大池化与平均池化",
+"卷积核无法提取图片局部特性",
+"滤波器处理图片时，是以窗口扫描的方式对图像做卷积操作",
+"卷积神经网络可以包含卷积层、池化层和全连接层"
+],
+"ans": "B"
+},
+{
+"id": "s84",
+"ty": "single",
+"ch": 3,
+"no": 84,
+"q": "图像可以表示成一个“行数*列数”的矩阵，矩阵中的小格子是（ ）",
+"opts": [
+"灰度",
+"像素",
+"颜色",
+"亮度"
+],
+"ans": "B"
+},
+{
+"id": "s85",
+"ty": "single",
+"ch": 3,
+"no": 85,
+"q": "基于卷积神经网络的图像识别过程中，进行局部特征提取需要进行什么计算（ ）",
+"opts": [
+"概率计算",
+"高斯核函数",
+"卷积计算",
+"自相似性"
+],
+"ans": "C"
+},
+{
+"id": "s86",
+"ty": "single",
+"ch": 3,
+"no": 86,
+"q": "图像矩阵中格子的行数和列数，与以下哪个概念最为相关（ ）",
+"opts": [
+"清晰度",
+"分辨率",
+"大小",
+"像素"
+],
+"ans": "B"
+},
+{
+"id": "s87",
+"ty": "single",
+"ch": 3,
+"no": 87,
+"q": "基于深度学习的图像识别过程中，卷积层的作用是什么（ ）",
+"opts": [
+"降低图片的分辨率",
+"提高图片的分辨率",
+"把图片变为灰度",
+"提取图片的特征"
+],
+"ans": "D"
+},
+{
+"id": "s88",
+"ty": "single",
+"ch": 3,
+"no": 88,
+"q": "能够提取出图片边缘特征的网络层是（ ）",
+"opts": [
+"卷积层",
+"池化层",
+"全连接层",
+"输出层"
+],
+"ans": "A"
+},
+{
+"id": "s89",
+"ty": "single",
+"ch": 3,
+"no": 89,
+"q": "在目标检测算法YOLO 中，“You Only Look Once”指的是：（ ）",
+"opts": [
+"只需要一次训练",
+"只能检测一个目标",
+"网络只需要前向传播一次",
+"只使用一个卷积层"
+],
+"ans": "C"
+},
+{
+"id": "s90",
+"ty": "single",
+"ch": 3,
+"no": 90,
+"q": "图像分割中，语义分割和实例分割的主要区别是：（ ）",
+"opts": [
+"使用的网络结构不同",
+"是否区分同一类别的不同实例",
+"处理图像的尺寸不同",
+"使用的损失函数不同"
+],
+"ans": "B"
+},
+{
+"id": "s91",
+"ty": "single",
+"ch": 3,
+"no": 91,
+"q": "在深度学习中，数据增强（Data Augmentation）的目的是什么？",
+"opts": [
+"减少数据集的大小",
+"扩充数据集多样性，提升模型的泛化能力和鲁棒性",
+"改变图像的像素值",
+"增加噪声干扰"
+],
+"ans": "B"
+},
+{
+"id": "s92",
+"ty": "single",
+"ch": 3,
+"no": 92,
+"q": "RGB 图像有几个颜色通道？（ ）",
+"opts": [
+"1",
+"2",
+"3",
+"4"
+],
+"ans": "C"
+},
+{
+"id": "s93",
+"ty": "single",
+"ch": 3,
+"no": 93,
+"q": "什么是图像的分辨率？（ ）",
+"opts": [
+"图像的颜色数量",
+"图像的大小（宽×高）",
+"图像的亮度",
+"图像的格式"
+],
+"ans": "B"
+},
+{
+"id": "s94",
+"ty": "single",
+"ch": 3,
+"no": 94,
+"q": "在深度学习中，什么是“训练”？（ ）",
+"opts": [
+"测试模型",
+"让模型学习数据中的规律",
+"保存模型",
+"删除数据"
+],
+"ans": "B"
+},
+{
+"id": "s95",
+"ty": "single",
+"ch": 3,
+"no": 95,
+"q": "CNN 中的“卷积”操作主要用来做什么？（ ）",
+"opts": [
+"删除图像",
+"提取图像特征",
+"压缩图像",
+"旋转图像"
+],
+"ans": "B"
+},
+{
+"id": "s96",
+"ty": "single",
+"ch": 3,
+"no": 96,
+"q": "什么是图像分类？（ ）",
+"opts": [
+"把图像分成几个部分",
+"判断图像属于哪个类别",
+"改变图像颜色",
+"缩放图像大小"
+],
+"ans": "B"
+},
+{
+"id": "s97",
+"ty": "single",
+"ch": 3,
+"no": 97,
+"q": "什么是数据集？（ ）",
+"opts": [
+"一个图像",
+"用于训练、验证或测试的数据集合",
+"一个文件夹",
+"一个程序"
+],
+"ans": "B"
+},
+{
+"id": "s98",
+"ty": "single",
+"ch": 3,
+"no": 98,
+"q": "在图像识别中，什么是“准确率”？（ ）",
+"opts": [
+"图像的清晰度",
+"预测正确的比例",
+"处理速度",
+"图像大小"
+],
+"ans": "B"
+},
+{
+"id": "s99",
+"ty": "single",
+"ch": 3,
+"no": 99,
+"q": "深度学习模型的示例包括什么？（ ）",
+"opts": [
+"仅CNN 和RNN",
+"CNN、RNN、LSTM、Transformer",
+"仅PyTorch 和TensorFlow",
+"仅分类和回归"
+],
+"ans": "B"
+},
+{
+"id": "s100",
+"ty": "single",
+"ch": 3,
+"no": 100,
+"q": "从传统机器学习走向深度学习的原因包括什么？（ ）",
+"opts": [
+"仅算力",
+"算力、数据、算法",
+"仅数据",
+"仅算法"
+],
+"ans": "B"
+},
+{
+"id": "s101",
+"ty": "single",
+"ch": 3,
+"no": 101,
+"q": "常见机器学习任务类型包括哪些？（ ）",
+"opts": [
+"分类、聚类、回归",
+"仅分类和回归",
+"仅聚类和分类",
+"仅回归和聚类"
+],
+"ans": "A"
+},
+{
+"id": "s102",
+"ty": "single",
+"ch": 3,
+"no": 102,
+"q": "RGB-D 图像通常包含几个通道（颜色通道与深度通道合计）？（ ）",
+"opts": [
+"1",
+"2",
+"3",
+"4"
+],
+"ans": "D"
+},
+{
+"id": "s103",
+"ty": "single",
+"ch": 3,
+"no": 103,
+"q": "图像分割中，语义分割和实例分割的主要区别是：（ ）",
+"opts": [
+"使用的网络结构不同",
+"是否区分同类别的不同实例",
+"处理图像的尺寸不同",
+"使用的损失函数不同"
+],
+"ans": "B"
+},
+{
+"id": "s104",
+"ty": "single",
+"ch": 3,
+"no": 104,
+"q": "为了估计动物身体各部位与摄像头之间的距离，在RGB 图像之外增加哪类信息最直接有帮助？（ ）",
+"opts": [
+"图像文件的名称",
+"拍摄设备的品牌",
+"同一图像的文字标题",
+"每个像素对应的深度值"
+],
+"ans": "D"
+},
+{
+"id": "s105",
+"ty": "single",
+"ch": 3,
+"no": 105,
+"q": "两幅灰度图的像素数均为512×512，第一幅每个像素有256 个可用灰度等级，第二幅只有16个。这两幅图最直接的区别是（ ）",
+"opts": [
+"量化等级不同",
+"空间像素数量不同",
+"颜色通道数量不同",
+"图像包含的物体数量必然不同"
+],
+"ans": "A"
+},
+{
+"id": "s106",
+"ty": "single",
+"ch": 3,
+"no": 106,
+"q": "某卷积神经网络中，特征甲和特征乙在输入图像上的感受野分别为3×3 和7×7。以下理解正确的是（ ）",
+"opts": [
+"特征乙一定比特征甲的数值大",
+"特征乙对应的输入区域更大，可利用更广范围的空间信息",
+"特征乙的感受野更大，因此模型识别率一定更高",
+"特征甲所处理的输入图像分辨率一定更低"
+],
+"ans": "B"
+},
+{
+"id": "s107",
+"ty": "single",
+"ch": 3,
+"no": 107,
+"q": "残差网络（ResNet）的一个代表性结构特点是（ ）",
+"opts": [
+"每层都只使用一个神经元",
+"通过跳跃连接跨层传递信息",
+"只使用人工固定的边缘滤波器",
+"把所有中间特征都转为二值图像"
+],
+"ans": "B"
+},
+{
+"id": "s108",
+"ty": "single",
+"ch": 3,
+"no": 108,
+"q": "希望把扫描版纸质通知中的文字转为可编辑文本，最直接对应的视觉任务是（ ）",
+"opts": [
+"只判断图像中是否存在文字",
+"仅把图像由彩色变为灰度",
+"只跟踪纸张在视频中的运动",
+"光学字符识别（OCR）"
+],
+"ans": "D"
+},
+{
+"id": "s109",
+"ty": "single",
+"ch": 3,
+"no": 109,
+"q": "要标出一幅照片中每个像素属于“道路、车辆、行人、背景”中的哪一类，主要采用（ ）。",
+"opts": [
+"图像分类",
+"语义分割",
+"目标跟踪",
+"数值回归"
+],
+"ans": "B"
+},
+{
+"id": "s110",
+"ty": "single",
+"ch": 3,
+"no": 110,
+"q": "要分别统计同一张图片中每只羊所占的区域，最适合要求模型输出（ ）。",
+"opts": [
+"整图一个类别",
+"全部羊共用的一个方框",
+"每只羊单独的像素区域",
+"图片的平均亮度"
+],
+"ans": "C"
+},
+{
+"id": "s111",
+"ty": "single",
+"ch": 3,
+"no": 111,
+"q": "把一幅灰度图的量化等级从256 级减少到4 级，最容易观察到的变化是（ ）。",
+"opts": [
+"明暗过渡变得粗糙",
+"像素行数自动增加",
+"图像变为三通道",
+"目标位置自动改变"
+],
+"ans": "A"
+},
+{
+"id": "s112",
+"ty": "single",
+"ch": 4,
+"no": 112,
+"q": "知识图谱采用什么结构来组织和表示知识？（）",
+"opts": [
+"线性列表结构",
+"树形层次结构",
+"图结构（由节点和边组成）",
+"星形拓扑结构"
+],
+"ans": "C"
+},
+{
+"id": "s113",
+"ty": "single",
+"ch": 4,
+"no": 113,
+"q": "数据分类属于哪种学习任务？（）",
+"opts": [
+"无监督学习",
+"有监督学习",
+"半监督学习",
+"强化学习"
+],
+"ans": "B"
+},
+{
+"id": "s114",
+"ty": "single",
+"ch": 4,
+"no": 114,
+"q": "数据聚类属于哪种学习任务？（）",
+"opts": [
+"无监督学习",
+"有监督学习",
+"半监督学习",
+"强化学习"
+],
+"ans": "A"
+},
+{
+"id": "s115",
+"ty": "single",
+"ch": 4,
+"no": 115,
+"q": "K-means 聚类算法的主要思想是（）",
+"opts": [
+"基于密度划分",
+"基于原型划分（最小化样本到所属簇中心的距离平方和）",
+"基于层次逐步合并",
+"基于概率模型"
+],
+"ans": "B"
+},
+{
+"id": "s116",
+"ty": "single",
+"ch": 4,
+"no": 116,
+"q": "在一个全连接的神经网络中，信号传播的正确顺序是？（）",
+"opts": [
+"输入层-> 输出层-> 隐藏层",
+"输出层-> 隐藏层-> 输入层",
+"输入层-> 隐藏层-> 输出层",
+"隐藏层-> 输入层-> 输出层"
+],
+"ans": "C"
+},
+{
+"id": "s117",
+"ty": "single",
+"ch": 4,
+"no": 117,
+"q": "知识图谱主要由什么组成？（）",
+"opts": [
+"网页和链接",
+"实体和关系",
+"图片和文字",
+"数字和公式"
+],
+"ans": "B"
+},
+{
+"id": "s118",
+"ty": "single",
+"ch": 4,
+"no": 118,
+"q": "在评估分类模型时，当我们需要衡量模型将正类样本正确识别为正类的能力时，应重点关注以下哪个指标？",
+"opts": [
+"精确率(Precision)",
+"召回率(Recall)",
+"F1-score",
+"准确率(Accuracy)"
+],
+"ans": "B"
+},
+{
+"id": "s119",
+"ty": "single",
+"ch": 4,
+"no": 119,
+"q": "随机森林是基于什么组成的？",
+"opts": [
+"单一决策树",
+"多个决策树的集成",
+"线性回归",
+"逻辑回归"
+],
+"ans": "B"
+},
+{
+"id": "s120",
+"ty": "single",
+"ch": 4,
+"no": 120,
+"q": "以下哪项不是数据预处理的作用或目的（）",
+"opts": [
+"提高数据质量和准确性",
+"消除数据噪声",
+"消除异常错误",
+"优先做出简单的预测分析"
+],
+"ans": "D"
+},
+{
+"id": "s121",
+"ty": "single",
+"ch": 4,
+"no": 121,
+"q": "在聚类算法中，有一种最基础且经典的算法。其核心步骤为：首先随机选定K 个初始化聚类中心，接着将每个数据点分配给距离其最近的中心，随后不断迭代更新中心位置，直至算法收敛（中心不再发生变化）。该算法被称为？（）",
+"opts": [
+"谱聚类算法",
+"K-Means 算法(K-均值聚类)",
+"决策树算法",
+"线性回归算法"
+],
+"ans": "B"
+},
+{
+"id": "s122",
+"ty": "single",
+"ch": 4,
+"no": 122,
+"q": "使用“年龄”和“年收入”两个特征按距离划分顾客群体时，年龄通常是几十，年收入通常是几万。预处理时应优先考虑（ ）",
+"opts": [
+"把所有年龄改为同一个值",
+"对特征作合理缩放，再进行距离计算",
+"把收入数据按文件名重新排序",
+"直接认为年收入一定比年龄重要"
+],
+"ans": "B"
+},
+{
+"id": "s123",
+"ty": "single",
+"ch": 4,
+"no": 123,
+"q": "与一组没有时间顺序要求的独立记录相比，分析每日气温这样的时间序列时，尤其需要保留（ ）",
+"opts": [
+"记录在电子表格中的字体",
+"每个数据文件的颜色",
+"观测值及其对应的时间顺序",
+"各个数值按大小排序后的名次"
+],
+"ans": "C"
+},
+{
+"id": "s124",
+"ty": "single",
+"ch": 4,
+"no": 124,
+"q": "希望比较两个地区过去12 个月销售额的变化趋势，通常最适合使用（ ）",
+"opts": [
+"在同一时间轴上的多重折线图",
+"不标月份的单个饼图",
+"仅表示两个地区位置的地图",
+"只展示两个地区全年总额的柱状图"
+],
+"ans": "A"
+},
+{
+"id": "s125",
+"ty": "single",
+"ch": 4,
+"no": 125,
+"q": "知识图谱记录“甲作者—创作—作品乙”。以下对该记录的理解正确的是（ ）",
+"opts": [
+"甲作者与作品乙是同一个实体",
+"可以据此认定作品乙创作了甲作者",
+"可以据此认定所有作者都参与了作品乙",
+"该记录明确表示甲作者与作品乙之间的创作关系"
+],
+"ans": "D"
+},
+{
+"id": "s126",
+"ty": "single",
+"ch": 4,
+"no": 126,
+"q": "某单位积累了大量重复、缺失和格式混乱的记录。关于这些数据的价值，以下说法最合理的是（ ）",
+"opts": [
+"只要规模足够大，分析结论就一定可靠",
+"先生成更复杂的图表即可消除所有数据问题",
+"需要改善数据质量并围绕具体问题进行分析",
+"数据价值只由记录数量决定"
+],
+"ans": "C"
+},
+{
+"id": "s127",
+"ty": "single",
+"ch": 4,
+"no": 127,
+"q": "表格中某人的年龄未填写，若直接填成0，主要会带来什么问题？",
+"opts": [
+"增加一个真实的0 岁样本记录",
+"自动消除异常值",
+"把未知年龄误记为实际年龄0",
+"使年龄全部相同"
+],
+"ans": "C"
+},
+{
+"id": "s128",
+"ty": "single",
+"ch": 4,
+"no": 128,
+"q": "希望观察身高与体重的对应关系，通常优先采用（ ）。",
+"opts": [
+"散点图",
+"饼图",
+"流程图",
+"词云图"
+],
+"ans": "A"
+},
+{
+"id": "s129",
+"ty": "single",
+"ch": 4,
+"no": 129,
+"q": "对未来一周的销量进行预测时，哪种测试方式更接近实际使用？",
+"opts": [
+"把同一天记录复制到两个集合",
+"只评价训练过的月份",
+"随机改写日期后测试",
+"用较早时期训练，用较晚时期测试"
+],
+"ans": "D"
+},
+{
+"id": "s130",
+"ty": "single",
+"ch": 5,
+"no": 130,
+"q": "物联网可以通俗地理解为（ ）",
+"opts": [
+"将计算机连接起来的网络",
+"将各种物理对象连接起来的网络",
+"一种传统的局域网技术",
+"一种办公自动化软件"
+],
+"ans": "B"
+},
+{
+"id": "s131",
+"ty": "single",
+"ch": 5,
+"no": 131,
+"q": "物联网体系结构中，“感知层”的主要功能是（ ）",
+"opts": [
+"进行数据分析与挖掘",
+"负责应用展示与业务逻辑",
+"负责数据传输与路由",
+"负责环境感知和数据采集"
+],
+"ans": "D"
+},
+{
+"id": "s132",
+"ty": "single",
+"ch": 5,
+"no": 132,
+"q": "物联网体系结构中，“传输层”的主要作用是（ ）",
+"opts": [
+"采集物理世界的数据",
+"完成数据传输与路由转发",
+"进行人机交互",
+"进行数据可视化展示"
+],
+"ans": "B"
+},
+{
+"id": "s133",
+"ty": "single",
+"ch": 5,
+"no": 133,
+"q": "与传统互联网相比，物联网最突出的特点是（ ）",
+"opts": [
+"传输速率更高",
+"连接对象从“人—人”扩展到“人—物”“物—物”",
+"完全不需要网络基础设施",
+"不再使用任何协议标准"
+],
+"ans": "B"
+},
+{
+"id": "s134",
+"ty": "single",
+"ch": 5,
+"no": 134,
+"q": "为满足大规模终端设备“小数据量、低功耗、广覆盖”接入需求而提出的物联网通信技术是（ ）",
+"opts": [
+"电子邮件",
+"低功耗广域网（LPWAN）",
+"光盘存储",
+"局域网共享打印"
+],
+"ans": "B"
+},
+{
+"id": "s135",
+"ty": "single",
+"ch": 5,
+"no": 135,
+"q": "关于无线传感节点与无线传感器网络的关系，下列说法正确的是（ ）。",
+"opts": [
+"一个温度传感器本身就等同于完整的无线传感器网络",
+"无线传感节点只负责转发数据，不承担信息采集",
+"多个无线传感节点相互连接，可构成无线传感器网络",
+"无线传感器网络中的每个节点都必须直接连接互联网"
+],
+"ans": "C"
+},
+{
+"id": "s136",
+"ty": "single",
+"ch": 5,
+"no": 136,
+"q": "温室系统检测到温度过高后，向电动天窗发送开启指令。直接把控制指令转化为开窗动作的部件属于（ ）。",
+"opts": [
+"执行器",
+"温度传感器",
+"数据存储器",
+"无线通信模块"
+],
+"ans": "A"
+},
+{
+"id": "s137",
+"ty": "single",
+"ch": 5,
+"no": 137,
+"q": "某温室已具备局域网络，需要连续上传多路高清监控视频。与周期性上传少量温度数据相比，选择通信方式时尤其需要关注（ ）。",
+"opts": [
+"是否采用最低的数据采集频率",
+"是否优先采用传输速率最低的网络",
+"是否只依靠电池供电",
+"网络带宽和持续传输的稳定性"
+],
+"ans": "D"
+},
+{
+"id": "s138",
+"ty": "single",
+"ch": 5,
+"no": 138,
+"q": "温室中的ZigBee 传感节点需要把数据送到以太网连接的管理平台。在这两个网络之间承担连接和转发作用的设备通常是（ ）。",
+"opts": [
+"温度传感器",
+"网关",
+"电动阀门",
+"数据可视化界面"
+],
+"ans": "B"
+},
+{
+"id": "s139",
+"ty": "single",
+"ch": 5,
+"no": 139,
+"q": "某土壤传感器长时间上报完全相同的数值，但现场土壤状态已有明显变化。管理人员首先应采取的合理措施是（ ）。",
+"opts": [
+"直接提高灌溉量，直到上报数值变化",
+"将原来的控制阈值调低，以便更容易触发灌溉",
+"检查传感器、供电和通信，并与现场测量结果核对",
+"只增加数据存储空间，继续使用原数据控制灌溉"
+],
+"ans": "C"
+},
+{
+"id": "s140",
+"ty": "single",
+"ch": 5,
+"no": 140,
+"q": "读取物品上电子标签中的身份信息，主要使用（ ）。",
+"opts": [
+"温度传感器",
+"压力传感器",
+"RFID 读写设备",
+"亮度调节器"
+],
+"ans": "C"
+},
+{
+"id": "s141",
+"ty": "single",
+"ch": 5,
+"no": 141,
+"q": "温室空气温度已降到设定范围，风机却继续运行。应优先检查哪一段工作是否正常？",
+"opts": [
+"温度单位的书写字体",
+"风机停止指令与执行反馈",
+"历史报表的颜色",
+"设备名称的长度"
+],
+"ans": "B"
+},
+{
+"id": "s142",
+"ty": "single",
+"ch": 5,
+"no": 142,
+"q": "温室中两个传感节点使用电池供电，且只需定时上传少量温度数据。选择通信方案时，应重点考虑（ ）。",
+"opts": [
+"最高视频分辨率",
+"图像生成风格",
+"显示屏尺寸",
+"功耗、覆盖范围和数据传输需求"
+],
+"ans": "D"
+},
+{
+"id": "s143",
+"ty": "single",
+"ch": 5,
+"no": 143,
+"q": "共享单车手机页面显示“附近有车”，最直接依赖哪类信息？",
+"opts": [
+"车辆位置与当前状态",
+"车辆宣传文案",
+"用户手机壁纸",
+"广告点击次数"
+],
+"ans": "A"
+},
+{
+"id": "s144",
+"ty": "single",
+"ch": 6,
+"no": 144,
+"q": "区块链可以通俗地理解为（ ）",
+"opts": [
+"分布式帐本",
+"比特币",
+"密码学技术",
+"金融产品"
+],
+"ans": "A"
+},
+{
+"id": "s145",
+"ty": "single",
+"ch": 6,
+"no": 145,
+"q": "区块链技术可以用于解决（ ）问题",
+"opts": [
+"数据中心化存储",
+"数据篡改和信任问题",
+"网络速度慢",
+"数据存储空间不足"
+],
+"ans": "B"
+},
+{
+"id": "s146",
+"ty": "single",
+"ch": 6,
+"no": 146,
+"q": "区块链的“去中心化”特点是指（ ）",
+"opts": [
+"数据存储在单一服务器上",
+"数据由多个节点共同维护",
+"数据只能由特定机构管理",
+"数据存储在云端"
+],
+"ans": "B"
+},
+{
+"id": "s147",
+"ty": "single",
+"ch": 6,
+"no": 147,
+"q": "比特币与区块链的关系是（ ）",
+"opts": [
+"区块链是比特币的一种应用",
+"比特币是区块链的一种应用",
+"比特币和区块链没有关系",
+"比特币是区块链的发明者"
+],
+"ans": "B"
+},
+{
+"id": "s148",
+"ty": "single",
+"ch": 6,
+"no": 148,
+"q": "区块链技术中的“共识机制”主要用于解决（ ）问题",
+"opts": [
+"数据加密",
+"节点间的一致性",
+"用户身份认证",
+"数据存储优化"
+],
+"ans": "B"
+},
+{
+"id": "s149",
+"ty": "single",
+"ch": 6,
+"no": 149,
+"q": "以下（ ）技术是区块链的核心技术之一",
+"opts": [
+"机器学习",
+"分布式账本",
+"图像识别",
+"自然语言处理"
+],
+"ans": "B"
+},
+{
+"id": "s150",
+"ty": "single",
+"ch": 6,
+"no": 150,
+"q": "区块链中的“智能合约”是指（ ）",
+"opts": [
+"一份纸质合同扫描后上传到区块链",
+"部署在区块链上、满足条件时自动执行的计算机程序",
+"具有法律效力的电子合同",
+"矿工之间约定收益分配的协议"
+],
+"ans": "B"
+},
+{
+"id": "s151",
+"ty": "single",
+"ch": 6,
+"no": 151,
+"q": "在区块链交易的数字签名过程中，通常由哪一组操作完成签署与验证（ ）？",
+"opts": [
+"用公钥签名，用私钥验证",
+"用私钥签名，用对应公钥验证",
+"用交易金额签名，用时间戳验证",
+"用所有人的公钥共同替代签名"
+],
+"ans": "B"
+},
+{
+"id": "s152",
+"ty": "single",
+"ch": 6,
+"no": 152,
+"q": "区块链系统保存某份文件的哈希值，主要是为了（ ）。",
+"opts": [
+"以后通过哈希值还原原文件的全部内容",
+"让文件中的信息自动成为真实事实",
+"直接替代用户的访问权限管理",
+"在核验时帮助发现文件内容是否发生变化"
+],
+"ans": "D"
+},
+{
+"id": "s153",
+"ty": "single",
+"ch": 6,
+"no": 153,
+"q": "多家农产品企业希望共同维护溯源记录，只有经过审核的机构才能参与记账，并按权限查询数据。较适合这一需求的区块链部署类型是（ ）。",
+"opts": [
+"联盟链",
+"允许任何人自由参与记账的公有链",
+"仅由一家企业管理的私有链",
+"只保存在一台电脑上的个人账本"
+],
+"ans": "A"
+},
+{
+"id": "s154",
+"ty": "single",
+"ch": 6,
+"no": 154,
+"q": "某农产品的产地信息在录入时就被填写错误，随后该记录被确认上链。以下理解正确的是（ ）。",
+"opts": [
+"上链后，错误产地信息会自动被纠正",
+"记录通过共识确认后，实际产地就一定与记录一致",
+"还需核查原始信息来源，上链不等于现实内容真实",
+"只要增加账本副本数量，就能判断真实产地"
+],
+"ans": "C"
+},
+{
+"id": "s155",
+"ty": "single",
+"ch": 6,
+"no": 155,
+"q": "区块B2 保存了前一区块B1 的哈希值。若B1 的内容被修改，而B2 中保存的该哈希值未改，直接产生的结果通常是（ ）。",
+"opts": [
+"B2 会自动删除所有交易记录",
+"B2 保存的值与重新计算的B1 哈希值不一致",
+"B1 的内容会根据哈希值自动恢复",
+"B1 与B2 之间的关联仍可直接通过原有校验"
+],
+"ans": "B"
+},
+{
+"id": "s156",
+"ty": "single",
+"ch": 6,
+"no": 156,
+"q": "把文件转换成固定长度的摘要，用于检查文件内容是否改变，主要使用（ ）。",
+"opts": [
+"哈希运算",
+"图像分类",
+"语音合成",
+"回归预测"
+],
+"ans": "A"
+},
+{
+"id": "s157",
+"ty": "single",
+"ch": 6,
+"no": 157,
+"q": "在数字签名中，签名者应妥善保管自己的（ ）。",
+"opts": [
+"公开的验证算法",
+"公开的账本地址",
+"私钥",
+"区块编号"
+],
+"ans": "C"
+},
+{
+"id": "s158",
+"ty": "single",
+"ch": 6,
+"no": 158,
+"q": "多个记账节点对一笔交易是否有效存在分歧时，系统主要依照什么形成共同记录？",
+"opts": [
+"网页颜色",
+"规定的共识规则",
+"随机选择一个用户名",
+"交易说明的字数"
+],
+"ans": "B"
+},
+{
+"id": "s159",
+"ty": "single",
+"ch": 6,
+"no": 159,
+"q": "一家公司内部使用账本，只有该公司授权的节点参与维护，较符合哪类部署？",
+"opts": [
+"所有公有链",
+"开放论坛",
+"公共搜索引擎",
+"私有链"
+],
+"ans": "D"
+},
+{
+"id": "s160",
+"ty": "single",
+"ch": 7,
+"no": 160,
+"q": "分子生物学中心法则中，绝大多数生物的遗传信息核心传递路径是（ ）",
+"opts": [
+"DNA→RNA→蛋白质",
+"RNA→DNA→蛋白质",
+"DNA→蛋白质→RNA",
+"RNA→蛋白质→DNA"
+],
+"ans": "A"
+},
+{
+"id": "s161",
+"ty": "single",
+"ch": 7,
+"no": 161,
+"q": "三个碱基组成一个密码子，除终止密码子外，每个密码子对应的是（ ）",
+"opts": [
+"一个脱氧核苷酸",
+"一个核糖核苷酸",
+"一种氨基酸",
+"一个基因"
+],
+"ans": "C"
+},
+{
+"id": "s162",
+"ty": "single",
+"ch": 7,
+"no": 162,
+"q": "蛋白质的一级结构指的是（ ）",
+"opts": [
+"α- 螺旋和β- 折叠",
+"整条肽链的三维结构",
+"氨基酸的线性排列顺序",
+"多个亚基的聚合结构"
+],
+"ans": "C"
+},
+{
+"id": "s163",
+"ty": "single",
+"ch": 7,
+"no": 163,
+"q": "序列比对的核心目的是（ ）",
+"opts": [
+"复制DNA 序列",
+"比较生物序列的相似性",
+"编辑基因突变",
+"合成蛋白质"
+],
+"ans": "B"
+},
+{
+"id": "s164",
+"ty": "single",
+"ch": 7,
+"no": 164,
+"q": "以下哪种AI 工具可用于预测蛋白质的三维结构？（ ）",
+"opts": [
+"AlphaFold",
+"AlphaMissense",
+"AlphaGo",
+"AlphaQubit"
+],
+"ans": "A"
+},
+{
+"id": "s165",
+"ty": "single",
+"ch": 7,
+"no": 165,
+"q": "解决了困扰生物学界50 余年的蛋白质结构预测难题的AI 模型是（ ）",
+"opts": [
+"AlphaMissense",
+"AlphaFold",
+"TxGNN",
+"DNABERT"
+],
+"ans": "B"
+},
+{
+"id": "s166",
+"ty": "single",
+"ch": 7,
+"no": 166,
+"q": "以下不属于生物大语言模型的是（）",
+"opts": [
+"ESM",
+"DNABERT",
+"Gemini",
+"ProtBERT"
+],
+"ans": "C"
+},
+{
+"id": "s167",
+"ty": "single",
+"ch": 7,
+"no": 167,
+"q": "在典型的蛋白质结构预测任务中，输入与主要预测结果的对应关系是（ ）。",
+"opts": [
+"输入氨基酸序列，预测蛋白质三维结构",
+"输入不同物种的DNA 序列，分析它们的亲缘关系",
+"输入基因表达数据，比较不同样本的表达差异",
+"输入临床症状与检查数据，辅助判断疾病风险"
+],
+"ans": "A"
+},
+{
+"id": "s168",
+"ty": "single",
+"ch": 7,
+"no": 168,
+"q": "把DNA、RNA 或蛋白质序列视为“生物语言”来训练模型，主要是为了（ ）。",
+"opts": [
+"将全部生物序列翻译成日常汉语句子",
+"仅依据序列的排版格式给生物分类",
+"学习序列中的规律，为生物分析与预测提供表示",
+"用自然语言文字替代全部生物实验数据"
+],
+"ans": "C"
+},
+{
+"id": "s169",
+"ty": "single",
+"ch": 7,
+"no": 169,
+"q": "在两条DNA 序列的比对结果中插入符号“-”，通常表示（ ）。",
+"opts": [
+"一种尚未命名的DNA 碱基",
+"为对齐序列而引入的空位",
+"此处的两个碱基一定相同",
+"比对算法已经停止计算"
+],
+"ans": "B"
+},
+{
+"id": "s170",
+"ty": "single",
+"ch": 7,
+"no": 170,
+"q": "研究者把同一生物系统的基因组、转录组和蛋白质组等数据结合起来分析，这种做法主要体现了（ ）。",
+"opts": [
+"只增加同一组数据的副本数量",
+"只依据肉眼观察分析外部形态",
+"用单一指标替代全部生物信息",
+"多组学数据整合"
+],
+"ans": "D"
+},
+{
+"id": "s171",
+"ty": "single",
+"ch": 7,
+"no": 171,
+"q": "某研究需要参考已有的蛋白质三维结构记录。相比只收集DNA 序列的资料，哪类资源最直接相关（ ）？",
+"opts": [
+"蛋白质结构数据库，如PDB",
+"核酸序列数据库，如GenBank",
+"疾病信息数据库，如OMIM",
+"蛋白质相互作用数据库，如STRING"
+],
+"ans": "A"
+},
+{
+"id": "s172",
+"ty": "single",
+"ch": 7,
+"no": 172,
+"q": "把DNA 中的遗传信息形成RNA 的过程称为（ ）。",
+"opts": [
+"翻译",
+"转录",
+"图像分割",
+"聚类"
+],
+"ans": "B"
+},
+{
+"id": "s173",
+"ty": "single",
+"ch": 7,
+"no": 173,
+"q": "蛋白质序列中的字母通常表示（ ）。",
+"opts": [
+"像素颜色",
+"网络地址",
+"计量单位",
+"氨基酸种类"
+],
+"ans": "D"
+},
+{
+"id": "s174",
+"ty": "single",
+"ch": 7,
+"no": 174,
+"q": "研究同一种植物在干旱前后的基因表达变化，最直接需要比较（ ）。",
+"opts": [
+"两个状态下的表达数据",
+"两张设备采购表",
+"实验室门牌号",
+"论文排版字号"
+],
+"ans": "A"
+},
+{
+"id": "s175",
+"ty": "single",
+"ch": 7,
+"no": 175,
+"q": "AI 根据序列给出某蛋白质可能的三维结构，该项工作最直接属于（ ）。",
+"opts": [
+"序列存档",
+"实验仪器校准",
+"结构预测",
+"文本翻译"
+],
+"ans": "C"
+},
+{
+"id": "s176",
+"ty": "single",
+"ch": 8,
+"no": 176,
+"q": "在大模型中，将文本切分成基本单位的过程叫做（ ）",
+"opts": [
+"词嵌入(Word Embedding)",
+"注意力机制(Attention Mechanism)",
+"分词(Tokenization)",
+"强化学习(Reinforcement Learning)"
+],
+"ans": "C"
+},
+{
+"id": "s177",
+"ty": "single",
+"ch": 8,
+"no": 177,
+"q": "基于人类反馈的强化学习（RLHF）通过人类反馈形成奖励信号，其优化语言模型的主要方法属于（ ）",
+"opts": [
+"监督学习",
+"无监督学习",
+"强化学习",
+"自注意力机制"
+],
+"ans": "C"
+},
+{
+"id": "s178",
+"ty": "single",
+"ch": 8,
+"no": 178,
+"q": "提示词工程的主要目的是（ ）",
+"opts": [
+"重新训练模型的所有参数",
+"从外部知识库检索信息",
+"引导模型生成预期的输出",
+"减少模型训练所需的计算资源"
+],
+"ans": "C"
+},
+{
+"id": "s179",
+"ty": "single",
+"ch": 8,
+"no": 179,
+"q": "微调（Fine-tuning）技术的核心在于（ ）",
+"opts": [
+"使用全新的模型架构",
+"引入新数据，调整模型参数",
+"仅用于提高模型的运行速度",
+"完全替换模型的预训练知识"
+],
+"ans": "B"
+},
+{
+"id": "s180",
+"ty": "single",
+"ch": 8,
+"no": 180,
+"q": "下列（ ）是微调技术能够解决的问题",
+"opts": [
+"大幅降低模型的参数量",
+"让模型理解训练数据中没有的新语言",
+"增强模型在特定领域的能力",
+"完全消除模型的所有错误"
+],
+"ans": "C"
+},
+{
+"id": "s181",
+"ty": "single",
+"ch": 8,
+"no": 181,
+"q": "检索增强生成（RAG）技术主要适用于以下（ ）场景",
+"opts": [
+"需要模型完全依靠内部知识生成诗歌",
+"需要处理频繁更新的最新信息",
+"需要完全复现训练数据中的内容",
+"需要忽略外部信息，仅凭模型推理"
+],
+"ans": "B"
+},
+{
+"id": "s182",
+"ty": "single",
+"ch": 8,
+"no": 182,
+"q": "在大模型应用方法中，通过检索外部知识库来增强模型回答准确性和相关性，且不改变模型本 身参数的技术是（）",
+"opts": [
+"Prompt 工程",
+"微调（Fine-tuning）",
+"检索增强生成（RAG）",
+"全量微调"
+],
+"ans": "C"
+},
+{
+"id": "s183",
+"ty": "single",
+"ch": 8,
+"no": 183,
+"q": "下列（ ）风险属于大模型场景中典型的安全风险？",
+"opts": [
+"硬件设备过热",
+"模型产生“幻觉”，输出看似正确的错误答案",
+"软件编程出现语法错误",
+"网络连接速度过慢"
+],
+"ans": "B"
+},
+{
+"id": "s184",
+"ty": "single",
+"ch": 8,
+"no": 184,
+"q": "某团队希望在自己的课程答疑软件中调用已有大模型服务，通过程序发送问题并接收回答。最直接对应的调用方式是（ ）。",
+"opts": [
+"只在模型网站上手工输入问题",
+"通过API 接口调用模型",
+"从头训练一个大模型",
+"每收到一个问题就重新微调模型"
+],
+"ans": "B"
+},
+{
+"id": "s185",
+"ty": "single",
+"ch": 8,
+"no": 185,
+"q": "一个系统接到“查询某地天气并据此制定出行安排”的任务后，会分解步骤、调用天气工具，并根据返回结果继续完成任务。这主要体现了（ ）。",
+"opts": [
+"只进行文本分词",
+"只存储固定问答模板",
+"只进行词向量查询",
+"大模型驱动的智能体执行任务"
+],
+"ans": "D"
+},
+{
+"id": "s186",
+"ty": "single",
+"ch": 8,
+"no": 186,
+"q": "希望模型根据给定材料生成面向非专业读者的简短介绍，下列提示词最有利于明确任务的是（ ）。",
+"opts": [
+"请依据下面材料，面向非专业读者写200 字介绍，解释关键术语，不补写材料未提供的事实",
+"请写一段很好的介绍，其他由你决定",
+"你很擅长写作，请尽量展示你的知识",
+"请多写一些，篇幅和对象都不作限制"
+],
+"ans": "A"
+},
+{
+"id": "s187",
+"ty": "single",
+"ch": 8,
+"no": 187,
+"q": "一个RAG 答疑系统把上一学年的课程要求检索出来，并据此错误回答了本学年的要求。首先应重点检查（ ）。",
+"opts": [
+"回答的字体和字号是否统一",
+"是否需要让模型把答案写得更长",
+"知识库是否更新，以及检索到的资料是否适用",
+"是否应去掉所有检索资料，让模型只凭内部知识回答"
+],
+"ans": "C"
+},
+{
+"id": "s188",
+"ty": "single",
+"ch": 8,
+"no": 188,
+"q": "在提示词中给出两个“输入—期望输出”示例，再要求模型处理一个新输入。这种做法主要是（ ）。",
+"opts": [
+"对模型全部参数进行训练",
+"在上下文中提供示例以引导输出",
+"从外部数据库自动检索所有相关知识",
+"将模型部署到本地服务器"
+],
+"ans": "B"
+},
+{
+"id": "s189",
+"ty": "single",
+"ch": 8,
+"no": 189,
+"q": "学生要求模型总结自己电脑中的一份课程文件，但既未上传文件，也未给系统访问权限或连接相关工具。此时合理的做法是（ ）。",
+"opts": [
+"让模型根据文件名补齐内容，并把结果视为原文总结",
+"反复强调“你应该知道这份文件”，直到模型给出答案",
+"提供文件内容或通过获授权的工具读取后再总结",
+"只延长模型回答时间，就能保证其读到本地文件"
+],
+"ans": "C"
+},
+{
+"id": "s190",
+"ty": "single",
+"ch": 8,
+"no": 190,
+"q": "大量通用文本上的预训练，主要帮助语言模型学习（ ）。",
+"opts": [
+"某个用户刚上传文件的全部内容",
+"固定页面的实时天气",
+"广泛的语言规律和知识表示",
+"每次对话的人工评分"
+],
+"ans": "C"
+},
+{
+"id": "s191",
+"ty": "single",
+"ch": 8,
+"no": 191,
+"q": "词元编号与词嵌入向量的关系，哪项表述正确？",
+"opts": [
+"编号用于标识词元，嵌入向量用于数值表示和计算",
+"编号本身就是一句话的完整语义",
+"编号越大，词义越复杂",
+"同一词表中各词元使用相同编号"
+],
+"ans": "A"
+},
+{
+"id": "s192",
+"ty": "single",
+"ch": 8,
+"no": 192,
+"q": "学生给模型一篇课程文章，要求输出“主题、三个要点、一个例子”。这主要是在提示词中明确（ ）。",
+"opts": [
+"训练硬件",
+"输出结构",
+"模型参数量",
+"网络带宽"
+],
+"ans": "B"
+},
+{
+"id": "s193",
+"ty": "single",
+"ch": 8,
+"no": 193,
+"q": "课程答疑系统已检索到正确通知，但回答引用了另一份无关材料。应优先检查（ ）。",
+"opts": [
+"传感器精度",
+"图片量化等级",
+"词表排列顺序",
+"提供给生成模型的材料及回答依据"
+],
+"ans": "D"
+},
+{
+"id": "t1",
+"ty": "judge",
+"ch": 1,
+"no": 1,
+"q": "人工智能等同于机器人，所有机器人都具备高智能水平。",
+"ans": "错误"
+},
+{
+"id": "t2",
+"ty": "judge",
+"ch": 1,
+"no": 2,
+"q": "编程是实现人工智能的手段之一，但人工智能不等同于编程。",
+"ans": "正确"
+},
+{
+"id": "t3",
+"ty": "judge",
+"ch": 1,
+"no": 3,
+"q": "图灵提出的“图灵机”模型，为现代计算机科学奠定了重要理论基础。",
+"ans": "正确"
+},
+{
+"id": "t4",
+"ty": "judge",
+"ch": 1,
+"no": 4,
+"q": "达特茅斯会议召开于1956 年，是人工智能发展史上的重要事件。",
+"ans": "正确"
+},
+{
+"id": "t5",
+"ty": "judge",
+"ch": 1,
+"no": 5,
+"q": "人工智能发展只经历过一次高潮，自2012 年深度学习兴起后才开始出现。",
+"ans": "错误"
+},
+{
+"id": "t6",
+"ty": "judge",
+"ch": 1,
+"no": 6,
+"q": "广义的智慧农业不仅包含农业生产环节，还可能涉及质量安全溯源、农产品流通与农业服务等环节。",
+"ans": "正确"
+},
+{
+"id": "t7",
+"ty": "judge",
+"ch": 1,
+"no": 7,
+"q": "图灵测试主要关注机器在对话中的行为表现。",
+"ans": "正确"
+},
+{
+"id": "t8",
+"ty": "judge",
+"ch": 1,
+"no": 8,
+"q": "同一种人工智能技术在不同应用场景中，所需的数据、评价标准和风险关注点可以不同。",
+"ans": "正确"
+},
+{
+"id": "t9",
+"ty": "judge",
+"ch": 1,
+"no": 9,
+"q": "评价人工智能应用时，需要同时关注任务效果、隐私保护和责任分工。",
+"ans": "正确"
+},
+{
+"id": "t10",
+"ty": "judge",
+"ch": 1,
+"no": 10,
+"q": "专家系统主要利用专家知识和推理规则处理问题。",
+"ans": "正确"
+},
+{
+"id": "t11",
+"ty": "judge",
+"ch": 1,
+"no": 11,
+"q": "生成式人工智能的主要任务，是给已有内容分配预设类别标签。",
+"ans": "错误"
+},
+{
+"id": "t12",
+"ty": "judge",
+"ch": 2,
+"no": 12,
+"q": "机器学习是人工智能的一个分支，其核心是让计算机从数据中自动学习规律。",
+"ans": "正确"
+},
+{
+"id": "t13",
+"ty": "judge",
+"ch": 2,
+"no": 13,
+"q": "在有监督学习中，训练样本通常不包含任何标签。",
+"ans": "错误"
+},
+{
+"id": "t14",
+"ty": "judge",
+"ch": 2,
+"no": 14,
+"q": "机器学习的三要素是模型、学习准则和优化算法。",
+"ans": "正确"
+},
+{
+"id": "t15",
+"ty": "judge",
+"ch": 2,
+"no": 15,
+"q": "传统机器学习通常需要人工特征工程，而深度学习更强调自动表征学习。",
+"ans": "正确"
+},
+{
+"id": "t16",
+"ty": "judge",
+"ch": 2,
+"no": 16,
+"q": "训练集和测试集可以完全混用，因为测试集也能帮助模型学习参数。",
+"ans": "错误"
+},
+{
+"id": "t17",
+"ty": "judge",
+"ch": 2,
+"no": 17,
+"q": "验证集可用于选择学习率、模型复杂度等超参数。",
+"ans": "正确"
+},
+{
+"id": "t18",
+"ty": "judge",
+"ch": 2,
+"no": 18,
+"q": "分类问题的输出通常是连续数值，如房价和气温。",
+"ans": "错误"
+},
+{
+"id": "t19",
+"ty": "judge",
+"ch": 2,
+"no": 19,
+"q": "聚类属于无监督学习，因为它不依赖预先给定的类别标签。",
+"ans": "正确"
+},
+{
+"id": "t20",
+"ty": "judge",
+"ch": 2,
+"no": 20,
+"q": "分类模型只要训练误差小，就一定具有良好的泛化能力。",
+"ans": "错误"
+},
+{
+"id": "t21",
+"ty": "judge",
+"ch": 2,
+"no": 21,
+"q": "SVM 希望找到间隔最大的分类超平面。",
+"ans": "正确"
+},
+{
+"id": "t22",
+"ty": "judge",
+"ch": 2,
+"no": 22,
+"q": "在相同输入下，把同一个分类器原样复制多份再投票，会重复相同的预测结果。",
+"ans": "正确"
+},
+{
+"id": "t23",
+"ty": "judge",
+"ch": 2,
+"no": 23,
+"q": "梯度下降中，学习率过大会使参数更新越过较优位置，出现震荡。",
+"ans": "正确"
+},
+{
+"id": "t24",
+"ty": "judge",
+"ch": 2,
+"no": 24,
+"q": "模型预测的类别概率与样本的真实类别标签是同一种信息。",
+"ans": "错误"
+},
+{
+"id": "t25",
+"ty": "judge",
+"ch": 2,
+"no": 25,
+"q": "在监督学习中，标签标错会影响模型学习到的规律。",
+"ans": "正确"
+},
+{
+"id": "t26",
+"ty": "judge",
+"ch": 2,
+"no": 26,
+"q": "在通常的监督学习流程中，验证集用于学习模型参数，训练集用于选择超参数。",
+"ans": "错误"
+},
+{
+"id": "t27",
+"ty": "judge",
+"ch": 3,
+"no": 27,
+"q": "计算机具有从图像中识别物体的能力，但是图像噪音较大时识别率可能降低",
+"ans": "正确"
+},
+{
+"id": "t28",
+"ty": "judge",
+"ch": 3,
+"no": 28,
+"q": "有超过一个隐藏层的神经网络模型，我们称之为深度学习模型",
+"ans": "正确"
+},
+{
+"id": "t29",
+"ty": "judge",
+"ch": 3,
+"no": 29,
+"q": "在图像处理中，采样越细，像素越小，越能精确的表现图像",
+"ans": "正确"
+},
+{
+"id": "t30",
+"ty": "judge",
+"ch": 3,
+"no": 30,
+"q": "在图像分类任务中，数据集越大模型性能一定越好。",
+"ans": "错误"
+},
+{
+"id": "t31",
+"ty": "judge",
+"ch": 3,
+"no": 31,
+"q": "ReLU 函数是常用的损失函数。",
+"ans": "错误"
+},
+{
+"id": "t32",
+"ty": "judge",
+"ch": 3,
+"no": 32,
+"q": "卷积层的参数数量与输入图像尺寸无关。",
+"ans": "正确"
+},
+{
+"id": "t33",
+"ty": "judge",
+"ch": 3,
+"no": 33,
+"q": "与采用相同输入、输出规模的全连接方式相比，卷积层可通过局部连接和参数共享减少所需参数数量。",
+"ans": "正确"
+},
+{
+"id": "t34",
+"ty": "judge",
+"ch": 3,
+"no": 34,
+"q": "所有的图像都是彩色的。",
+"ans": "错误"
+},
+{
+"id": "t35",
+"ty": "judge",
+"ch": 3,
+"no": 35,
+"q": "深度学习通常需要大量的数据来训练。",
+"ans": "正确"
+},
+{
+"id": "t36",
+"ty": "judge",
+"ch": 3,
+"no": 36,
+"q": "更多的训练数据，对提升模型性能通常是有益的。",
+"ans": "正确"
+},
+{
+"id": "t37",
+"ty": "judge",
+"ch": 3,
+"no": 37,
+"q": "卷积神经网络主要用于处理图像数据。",
+"ans": "正确"
+},
+{
+"id": "t38",
+"ty": "judge",
+"ch": 3,
+"no": 38,
+"q": "全连接神经网络在处理图像时，参数量大且难以有效提取空间局部特征。",
+"ans": "正确"
+},
+{
+"id": "t39",
+"ty": "judge",
+"ch": 3,
+"no": 39,
+"q": "一个卷积层只能包含一个卷积核。",
+"ans": "错误"
+},
+{
+"id": "t40",
+"ty": "judge",
+"ch": 3,
+"no": 40,
+"q": "量化精度的影响包括，当仅2 个量化等级时，即为二值图。",
+"ans": "正确"
+},
+{
+"id": "t41",
+"ty": "judge",
+"ch": 3,
+"no": 41,
+"q": "卷积神经网络仅适用于处理一维数据，如时间序列。",
+"ans": "错误"
+},
+{
+"id": "t42",
+"ty": "judge",
+"ch": 3,
+"no": 42,
+"q": "图像分割可以为自动驾驶、医学诊断提供重要支撑。",
+"ans": "正确"
+},
+{
+"id": "t43",
+"ty": "judge",
+"ch": 3,
+"no": 43,
+"q": "机器学习中，在训练集上的损失函数值越小越好，无需考虑过拟合。",
+"ans": "错误"
+},
+{
+"id": "t44",
+"ty": "judge",
+"ch": 3,
+"no": 44,
+"q": "卷积核在数学定义中，先“翻转”再“滑动”。",
+"ans": "正确"
+},
+{
+"id": "t45",
+"ty": "judge",
+"ch": 3,
+"no": 45,
+"q": "计算机视觉中，人类约80%的外部信息通过视觉获取。",
+"ans": "正确"
+},
+{
+"id": "t46",
+"ty": "judge",
+"ch": 3,
+"no": 46,
+"q": "人脸识别是图像分类的任务",
+"ans": "正确"
+},
+{
+"id": "t47",
+"ty": "judge",
+"ch": 3,
+"no": 47,
+"q": "逻辑斯蒂回归是回归任务",
+"ans": "错误"
+},
+{
+"id": "t48",
+"ty": "judge",
+"ch": 3,
+"no": 48,
+"q": "同一个卷积核在图像不同位置滑动时重复使用同一组权重，这体现了卷积层的权重共享。",
+"ans": "正确"
+},
+{
+"id": "t49",
+"ty": "judge",
+"ch": 3,
+"no": 49,
+"q": "对数字识别任务进行数据增强时，无论怎样旋转数字图片，都可以直接保留原类别标签。",
+"ans": "错误"
+},
+{
+"id": "t50",
+"ty": "judge",
+"ch": 3,
+"no": 50,
+"q": "精心设计的细微图像扰动可能改变视觉模型的预测结果。",
+"ans": "正确"
+},
+{
+"id": "t51",
+"ty": "judge",
+"ch": 3,
+"no": 51,
+"q": "平均池化取窗口中的最大值，最大池化取窗口中数值的平均值。",
+"ans": "错误"
+},
+{
+"id": "t52",
+"ty": "judge",
+"ch": 3,
+"no": 52,
+"q": "对同一图像做适当亮度变化，可以用来扩充训练时见到的光照条件。",
+"ans": "正确"
+},
+{
+"id": "t53",
+"ty": "judge",
+"ch": 4,
+"no": 53,
+"q": "数据可视化可以更好地展示数据背后的规律和趋势。",
+"ans": "正确"
+},
+{
+"id": "t54",
+"ty": "judge",
+"ch": 4,
+"no": 54,
+"q": "在机器学习中，训练误差非常小一定意味着模型效果好。",
+"ans": "错误"
+},
+{
+"id": "t55",
+"ty": "judge",
+"ch": 4,
+"no": 55,
+"q": "LSTM 模型适合处理时间序列数据是因为它能捕捉长期依赖关系。",
+"ans": "正确"
+},
+{
+"id": "t56",
+"ty": "judge",
+"ch": 4,
+"no": 56,
+"q": "数据爬虫技术只适用于结构化数据的采集。",
+"ans": "错误"
+},
+{
+"id": "t57",
+"ty": "judge",
+"ch": 4,
+"no": 57,
+"q": "数据聚类的目标是将性质相似的数据点分到同一个组内，在划分过程中，并不知道具体有哪些分组标签。",
+"ans": "正确"
+},
+{
+"id": "t58",
+"ty": "judge",
+"ch": 4,
+"no": 58,
+"q": "K-means 聚类需要预先指定簇的数量K。",
+"ans": "正确"
+},
+{
+"id": "t59",
+"ty": "judge",
+"ch": 4,
+"no": 59,
+"q": "数据可视化就是将抽象的数据信息通过图形、图表的方式直观呈现。",
+"ans": "正确"
+},
+{
+"id": "t60",
+"ty": "judge",
+"ch": 4,
+"no": 60,
+"q": "线性回归假设自变量与因变量之间存在线性关系。",
+"ans": "正确"
+},
+{
+"id": "t61",
+"ty": "judge",
+"ch": 4,
+"no": 61,
+"q": "把一组数值做均值为0、标准差为1 的标准化，就一定能使它们服从正态分布。",
+"ans": "错误"
+},
+{
+"id": "t62",
+"ty": "judge",
+"ch": 4,
+"no": 62,
+"q": "数据中的异常高值有时反映真实事件，应核查原因后再决定保留、修正或删除，而不是一律删除。",
+"ans": "正确"
+},
+{
+"id": "t63",
+"ty": "judge",
+"ch": 4,
+"no": 63,
+"q": "散点图显示两个变量一起变化，就足以证明一个变量的变化导致了另一个变量的变化。",
+"ans": "错误"
+},
+{
+"id": "t64",
+"ty": "judge",
+"ch": 4,
+"no": 64,
+"q": "合并不同来源的数据时，统一日期格式和计量单位属于数据预处理。",
+"ans": "正确"
+},
+{
+"id": "t65",
+"ty": "judge",
+"ch": 4,
+"no": 65,
+"q": "饼图比折线图更适合展示连续12 个月的销售额变化趋势。",
+"ans": "错误"
+},
+{
+"id": "t66",
+"ty": "judge",
+"ch": 5,
+"no": 66,
+"q": "物联网系统通常由感知层、传输层和应用层等部分构成。",
+"ans": "正确"
+},
+{
+"id": "t67",
+"ty": "judge",
+"ch": 5,
+"no": 67,
+"q": "物联网产生的数据主要来源于各类传感器和智能设备对物理世界的实时采集。",
+"ans": "正确"
+},
+{
+"id": "t68",
+"ty": "judge",
+"ch": 5,
+"no": 68,
+"q": "物联网技术只能应用于工业制造领域，在智慧城市、医疗健康等领域基本没有用武之地。",
+"ans": "错误"
+},
+{
+"id": "t69",
+"ty": "judge",
+"ch": 5,
+"no": 69,
+"q": "按“温度超过上限就开启风机”的预设规则控制设备，可以不使用机器学习。",
+"ans": "正确"
+},
+{
+"id": "t70",
+"ty": "judge",
+"ch": 5,
+"no": 70,
+"q": "智能门锁的本地指纹核验和联网告警推送，使用的是相同的网络条件。",
+"ans": "错误"
+},
+{
+"id": "t71",
+"ty": "judge",
+"ch": 5,
+"no": 71,
+"q": "提高传感器采集频率时，应同时考虑电池寿命、数据量和任务响应要求。",
+"ans": "正确"
+},
+{
+"id": "t72",
+"ty": "judge",
+"ch": 5,
+"no": 72,
+"q": "物联网既可以传送监测数据，也可以传送发给设备的控制指令。",
+"ans": "正确"
+},
+{
+"id": "t73",
+"ty": "judge",
+"ch": 5,
+"no": 73,
+"q": "在同一块大田中选择有代表性的位置布设传感器，有助于了解不同区域的水分状况。",
+"ans": "正确"
+},
+{
+"id": "t74",
+"ty": "judge",
+"ch": 6,
+"no": 74,
+"q": "区块链技术由多种核心技术综合形成，包括分布式网络、共识机制和密码学技术等。",
+"ans": "正确"
+},
+{
+"id": "t75",
+"ty": "judge",
+"ch": 6,
+"no": 75,
+"q": "比特币具有防篡改的特点。",
+"ans": "正确"
+},
+{
+"id": "t76",
+"ty": "judge",
+"ch": 6,
+"no": 76,
+"q": "公有链通常要求所有参与者先经过管理机构的准入审批才能加入网络。",
+"ans": "错误"
+},
+{
+"id": "t77",
+"ty": "judge",
+"ch": 6,
+"no": 77,
+"q": "区块链的“联盟链”特点包括随进随出。",
+"ans": "错误"
+},
+{
+"id": "t78",
+"ty": "judge",
+"ch": 6,
+"no": 78,
+"q": "在公有链（如比特币）中，任何人都可以查看所有交易记录。",
+"ans": "正确"
+},
+{
+"id": "t79",
+"ty": "judge",
+"ch": 6,
+"no": 79,
+"q": "联盟链可以根据业务需要设置参与节点与数据查询权限。",
+"ans": "正确"
+},
+{
+"id": "t80",
+"ty": "judge",
+"ch": 6,
+"no": 80,
+"q": "智能合约按预设程序规则执行，可以用于自动办理满足条件的业务。",
+"ans": "正确"
+},
+{
+"id": "t81",
+"ty": "judge",
+"ch": 6,
+"no": 81,
+"q": "区块链运行中的容错能力受协议规则和故障节点数量影响。",
+"ans": "正确"
+},
+{
+"id": "t82",
+"ty": "judge",
+"ch": 6,
+"no": 82,
+"q": "同一文件采用相同哈希算法计算，结果可用于核对文件的一致性。",
+"ans": "正确"
+},
+{
+"id": "t83",
+"ty": "judge",
+"ch": 6,
+"no": 83,
+"q": "智能合约的程序规则写错，可能导致执行结果偏离业务要求。",
+"ans": "正确"
+},
+{
+"id": "t84",
+"ty": "judge",
+"ch": 7,
+"no": 84,
+"q": "生物信息学与人工智能结合，可提高生物数据的分析效率和准确性。",
+"ans": "正确"
+},
+{
+"id": "t85",
+"ty": "judge",
+"ch": 7,
+"no": 85,
+"q": "序列比对的相似度越高，通常说明物种间的亲缘关系越近。",
+"ans": "正确"
+},
+{
+"id": "t86",
+"ty": "judge",
+"ch": 7,
+"no": 86,
+"q": "蛋白质的三级结构决定其功能。",
+"ans": "正确"
+},
+{
+"id": "t87",
+"ty": "judge",
+"ch": 7,
+"no": 87,
+"q": "生物数据的特点包括数据量大、复杂性高和多样性。",
+"ans": "正确"
+},
+{
+"id": "t88",
+"ty": "judge",
+"ch": 7,
+"no": 88,
+"q": "AI 可通过虚拟筛选从大量化合物中筛选出可能有效的药物分子。",
+"ans": "正确"
+},
+{
+"id": "t89",
+"ty": "judge",
+"ch": 7,
+"no": 89,
+"q": "AlphaFold 预测所有蛋白质结构的精度均可接近实验测定水平。",
+"ans": "错误"
+},
+{
+"id": "t90",
+"ty": "judge",
+"ch": 7,
+"no": 90,
+"q": "基因数据共享与隐私保护的平衡是基因伦理讨论的核心议题之一。",
+"ans": "正确"
+},
+{
+"id": "t91",
+"ty": "judge",
+"ch": 7,
+"no": 91,
+"q": "在比较同一对序列的不同候选比对方式时，采用相同计分规则，才能直接根据得分高低判断哪一种更符合该规则。",
+"ans": "正确"
+},
+{
+"id": "t92",
+"ty": "judge",
+"ch": 7,
+"no": 92,
+"q": "蛋白质功能预测为后续实验提供候选对象和研究线索。",
+"ans": "正确"
+},
+{
+"id": "t93",
+"ty": "judge",
+"ch": 7,
+"no": 93,
+"q": "从基因数据中删除姓名，就是完成了所有隐私保护工作。",
+"ans": "错误"
+},
+{
+"id": "t94",
+"ty": "judge",
+"ch": 7,
+"no": 94,
+"q": "序列比对中的匹配、错配和空位，可按给定规则分别计分。",
+"ans": "正确"
+},
+{
+"id": "t95",
+"ty": "judge",
+"ch": 7,
+"no": 95,
+"q": "同一个生物学问题可以结合序列、结构和实验测量等多类信息进行分析。",
+"ans": "正确"
+},
+{
+"id": "t96",
+"ty": "judge",
+"ch": 8,
+"no": 96,
+"q": "注意力机制让大模型对所有词语都一视同仁地进行处理。",
+"ans": "错误"
+},
+{
+"id": "t97",
+"ty": "judge",
+"ch": 8,
+"no": 97,
+"q": "词嵌入（Word Embedding）是将词语转换为图像的过程。",
+"ans": "错误"
+},
+{
+"id": "t98",
+"ty": "judge",
+"ch": 8,
+"no": 98,
+"q": "在大模型的强化学习训练中，需要为所有可能的问题提供人工标准答案。",
+"ans": "错误"
+},
+{
+"id": "t99",
+"ty": "judge",
+"ch": 8,
+"no": 99,
+"q": "大模型可以用于客户服务系统，解答常见问题。",
+"ans": "正确"
+},
+{
+"id": "t100",
+"ty": "judge",
+"ch": 8,
+"no": 100,
+"q": "提示词工程只适用于简单的文本生成任务。",
+"ans": "错误"
+},
+{
+"id": "t101",
+"ty": "judge",
+"ch": 8,
+"no": 101,
+"q": "微调技术需要使用与预训练模型同等规模的大量数据。",
+"ans": "错误"
+},
+{
+"id": "t102",
+"ty": "judge",
+"ch": 8,
+"no": 102,
+"q": "RAG 技术可以在不更新底层大语言模型参数的情况下使用。",
+"ans": "正确"
+},
+{
+"id": "t103",
+"ty": "judge",
+"ch": 8,
+"no": 103,
+"q": "RAG 技术特别适合需要频繁更新知识库或处理最新信息的动态知识环境。",
+"ans": "正确"
+},
+{
+"id": "t104",
+"ty": "judge",
+"ch": 8,
+"no": 104,
+"q": "大模型产生的“幻觉”问题是指模型会拒绝回答它不知道的问题。",
+"ans": "错误"
+},
+{
+"id": "t105",
+"ty": "judge",
+"ch": 8,
+"no": 105,
+"q": "大模型面临的安全风险与传统人工智能技术完全不同。",
+"ans": "错误"
+},
+{
+"id": "t106",
+"ty": "judge",
+"ch": 8,
+"no": 106,
+"q": "即使大模型按照要求输出了格式正确的表格，仍需核验表格中的事实。",
+"ans": "正确"
+},
+{
+"id": "t107",
+"ty": "judge",
+"ch": 8,
+"no": 107,
+"q": "在采用随机采样生成词元时，同一个问题可以得到不同的回答。",
+"ans": "正确"
+},
+{
+"id": "t108",
+"ty": "judge",
+"ch": 8,
+"no": 108,
+"q": "本地部署大模型后，用户权限和数据访问管理仍是系统设计中的工作。",
+"ans": "正确"
+},
+{
+"id": "t109",
+"ty": "judge",
+"ch": 8,
+"no": 109,
+"q": "监督微调可用“问题—期望回答”样本，训练模型按照指定任务要求作答。",
+"ans": "正确"
+},
+{
+"id": "t110",
+"ty": "judge",
+"ch": 8,
+"no": 110,
+"q": "使用大模型处理包含个人信息的表格时，应先按任务需要筛选和处理输入内容。",
+"ans": "正确"
+},
+{
+"id": "f1",
+"ty": "fill",
+"ch": 1,
+"no": 1,
+"q": "对话式大模型使用户能够通过________向系统表达需求，这降低了普通用户调用人工智能完成任务的门槛。",
+"ans": "自然语言"
+},
+{
+"id": "f2",
+"ty": "fill",
+"ch": 1,
+"no": 2,
+"q": "人工智能发展常提到的三项重要支撑条件是数据、________和________。",
+"ans": "算法；算力"
+},
+{
+"id": "f3",
+"ty": "fill",
+"ch": 2,
+"no": 3,
+"q": "机器学习的本质是让计算机从____中学习规律。",
+"ans": "数据"
+},
+{
+"id": "f4",
+"ty": "fill",
+"ch": 2,
+"no": 4,
+"q": "机器学习模型在数学上可以表示为____。",
+"ans": "Y=f(X)"
+},
+{
+"id": "f5",
+"ty": "fill",
+"ch": 2,
+"no": 5,
+"q": "损失函数用于衡量____与____之间的差异。",
+"ans": "预测值；真实值"
+},
+{
+"id": "f6",
+"ty": "fill",
+"ch": 2,
+"no": 6,
+"q": "机器学习的三要素是____、____和____。",
+"ans": "模型；学习准则；优化算法"
+},
+{
+"id": "f7",
+"ty": "fill",
+"ch": 2,
+"no": 7,
+"q": "用于训练模型、学习模型参数的数据集称为____。",
+"ans": "训练集"
+},
+{
+"id": "f8",
+"ty": "fill",
+"ch": 2,
+"no": 8,
+"q": "在模型训练和调参完成后，用于最终评估模型在未见数据上表现的数据集称为____。",
+"ans": "测试集"
+},
+{
+"id": "f9",
+"ty": "fill",
+"ch": 2,
+"no": 9,
+"q": "用于调节学习率、模型复杂度等超参数的数据集称为____。",
+"ans": "验证集"
+},
+{
+"id": "f10",
+"ty": "fill",
+"ch": 2,
+"no": 10,
+"q": "有监督学习的训练样本通常包含输入特征和对应的____。",
+"ans": "标签"
+},
+{
+"id": "f11",
+"ty": "fill",
+"ch": 2,
+"no": 11,
+"q": "无监督学习中，聚类模型的目标是发现数据中的____。",
+"ans": "隐藏结构或自然分组"
+},
+{
+"id": "f12",
+"ty": "fill",
+"ch": 2,
+"no": 12,
+"q": "分类模型的核心是学习能够区分不同类别的____。",
+"ans": "决策边界"
+},
+{
+"id": "f13",
+"ty": "fill",
+"ch": 2,
+"no": 13,
+"q": "SVM 追求最大化分类超平面两侧样本之间的____。",
+"ans": "间隔"
+},
+{
+"id": "f14",
+"ty": "fill",
+"ch": 2,
+"no": 14,
+"q": "逻辑回归使用____函数将线性输出转化为概率。",
+"ans": "Sigmoid"
+},
+{
+"id": "f15",
+"ty": "fill",
+"ch": 2,
+"no": 15,
+"q": "多分类任务常使用____函数将多个类别得分转化为概率分布。",
+"ans": "Softmax"
+},
+{
+"id": "f16",
+"ty": "fill",
+"ch": 2,
+"no": 16,
+"q": "随机森林是由多棵____组成的集成学习模型。",
+"ans": "决策树"
+},
+{
+"id": "f17",
+"ty": "fill",
+"ch": 2,
+"no": 17,
+"q": "K-means 需要预先指定簇的数量____。",
+"ans": "K"
+},
+{
+"id": "f18",
+"ty": "fill",
+"ch": 2,
+"no": 18,
+"q": "深度学习强调通过多层神经网络进行自动____学习。",
+"ans": "表征"
+},
+{
+"id": "f19",
+"ty": "fill",
+"ch": 2,
+"no": 19,
+"q": "CNN 的核心组件通常包括卷积层、____层和全连接层。",
+"ans": "池化"
+},
+{
+"id": "f20",
+"ty": "fill",
+"ch": 2,
+"no": 20,
+"q": "在小批量训练中，一次使用的样本数量称为________；完整遍历训练集一次称为一个________。",
+"ans": "批量大小（Batch Size）；训练周期（Epoch）"
+},
+{
+"id": "f21",
+"ty": "fill",
+"ch": 2,
+"no": 21,
+"q": "在通常的模型使用流程中，根据训练数据调整参数的阶段称为________；固定已学得的模型参数，对新输入产生预测结果的阶段称为________。",
+"ans": "训练；推理（或预测）"
+},
+{
+"id": "f22",
+"ty": "fill",
+"ch": 2,
+"no": 22,
+"q": "用离散类别作为输出的是________任务，用连续数值作为输出的是________任务。",
+"ans": "分类；回归"
+},
+{
+"id": "f23",
+"ty": "fill",
+"ch": 3,
+"no": 23,
+"q": "RGB 颜色模型中，R 代表_______，G 代表_______，B 代表_______。",
+"ans": "红色(Red)、绿色(Green)、蓝色(Blue)"
+},
+{
+"id": "f24",
+"ty": "fill",
+"ch": 3,
+"no": 24,
+"q": "在机器学习中，_______数据用于训练模型，_______数据用于评估模型性能，_______数据用于最终测试。",
+"ans": "训练、验证、测试"
+},
+{
+"id": "f25",
+"ty": "fill",
+"ch": 3,
+"no": 25,
+"q": "在图像分类任务中，如果模型在训练数据上表现很好，但在新数据上表现较差，这种现象称为_______。在目标函数中加入惩罚项以限制模型复杂度，这类方法属于_______。",
+"ans": "过拟合、正则化"
+},
+{
+"id": "f26",
+"ty": "fill",
+"ch": 3,
+"no": 26,
+"q": "目标检测不仅要识别图像中特定类别的物体，还要确定这些物体在图像中的具体________。",
+"ans": "位置"
+},
+{
+"id": "f27",
+"ty": "fill",
+"ch": 3,
+"no": 27,
+"q": "卷积操作使用_______在图像上滑动，每次计算都会产生一个输出值，多个输出值组成_______。",
+"ans": "卷积核/滤波器、特征图"
+},
+{
+"id": "f28",
+"ty": "fill",
+"ch": 3,
+"no": 28,
+"q": "计算机视觉中，将连续的光信号转化为数字信号的两个步骤是______ 和______。",
+"ans": "采样；量化"
+},
+{
+"id": "f29",
+"ty": "fill",
+"ch": 3,
+"no": 29,
+"q": "卷积神经网络的英文全称是______，它是一种用于处理网格状数据如图像的深度学习模型。",
+"ans": "Convolutional Neural Network"
+},
+{
+"id": "f30",
+"ty": "fill",
+"ch": 3,
+"no": 30,
+"q": "池化层的常见类型包括______ 池化和______ 池化。",
+"ans": "最大；平均"
+},
+{
+"id": "f31",
+"ty": "fill",
+"ch": 3,
+"no": 31,
+"q": "卷积中的两个关键参数是步长（Stride）和______ （Padding）。",
+"ans": "零填充"
+},
+{
+"id": "f32",
+"ty": "fill",
+"ch": 3,
+"no": 32,
+"q": "泛化能力（Generalization）是指模型在______ 数据上的表现能力。",
+"ans": "新（或未见过）"
+},
+{
+"id": "f33",
+"ty": "fill",
+"ch": 3,
+"no": 33,
+"q": "传统图像处理中，滤波器的参数常由人工设计；在通常的卷积神经网络训练中，卷积核的参数主要通过________获得。",
+"ans": "从训练数据中学习（或模型训练）"
+},
+{
+"id": "f34",
+"ty": "fill",
+"ch": 3,
+"no": 34,
+"q": "目标检测通常同时输出目标的________和________。",
+"ans": "类别；位置"
+},
+{
+"id": "f35",
+"ty": "fill",
+"ch": 4,
+"no": 35,
+"q": "K-means 聚类算法的核心思想是最小化样本点到其所属簇______ 的距离平方和。",
+"ans": "聚类中心（或质心）"
+},
+{
+"id": "f36",
+"ty": "fill",
+"ch": 4,
+"no": 36,
+"q": "线性回归模型假设自变量与因变量之间存在______ 关系。",
+"ans": "线性"
+},
+{
+"id": "f37",
+"ty": "fill",
+"ch": 4,
+"no": 37,
+"q": "知识图谱通常采用“实体—关系—实体”的______ 结构来表示现实世界知识。",
+"ans": "三元组"
+},
+{
+"id": "f38",
+"ty": "fill",
+"ch": 4,
+"no": 38,
+"q": "在监督学习中，训练和调参完成后，用于最终评估分类模型泛化能力的数据集称为______ 集。",
+"ans": "测试"
+},
+{
+"id": "f39",
+"ty": "fill",
+"ch": 4,
+"no": 39,
+"q": "预测分析的主要目标是基于历史数据对未来或未知结果进行______。",
+"ans": "推断"
+},
+{
+"id": "f40",
+"ty": "fill",
+"ch": 4,
+"no": 40,
+"q": "在知识图谱中，表示客观存在事物的节点称为______。",
+"ans": "实体"
+},
+{
+"id": "f41",
+"ty": "fill",
+"ch": 4,
+"no": 41,
+"q": "数据分类任务中，训练样本通常由特征向量和对应的______ 组成。",
+"ans": "类别标签"
+},
+{
+"id": "f42",
+"ty": "fill",
+"ch": 4,
+"no": 42,
+"q": "聚类分析是一种不依赖于事先标注类别的______ 学习方法。",
+"ans": "无监督"
+},
+{
+"id": "f43",
+"ty": "fill",
+"ch": 4,
+"no": 43,
+"q": "大数据的“5V”特征中，图像、文本、视频等多种数据形式体现了数据类型的________；数据持续快速产生则体现了数据生成________的特点。",
+"ans": "多样性；速度快"
+},
+{
+"id": "f44",
+"ty": "fill",
+"ch": 4,
+"no": 44,
+"q": "在二分类中，实际为正类且预测为正类的数量记为________，实际为负类却预测为正类的数量记为________。",
+"ans": "TP；FP"
+},
+{
+"id": "f45",
+"ty": "fill",
+"ch": 5,
+"no": 45,
+"q": "物联网常见的三层结构包括_______ 层、_______ 层和_______ 层。",
+"ans": "感知；传输；应用"
+},
+{
+"id": "f46",
+"ty": "fill",
+"ch": 5,
+"no": 46,
+"q": "感知层的核心任务是对环境与对象状态进行_______ 和_______ 。",
+"ans": "感知；数据采集"
+},
+{
+"id": "f47",
+"ty": "fill",
+"ch": 5,
+"no": 47,
+"q": "传输层的主要作用是完成数据的_______ 与_______ ，实现设备与平台互联。",
+"ans": "传输；路由转发"
+},
+{
+"id": "f48",
+"ty": "fill",
+"ch": 5,
+"no": 48,
+"q": "面向海量终端“小数据量、低功耗、广覆盖”接入需求的网络类型称为_______ 。",
+"ans": "低功耗广域网络"
+},
+{
+"id": "f49",
+"ty": "fill",
+"ch": 5,
+"no": 49,
+"q": "为防止非法设备接入系统，常采用_______ 机制验证接入方身份。",
+"ans": "身份认证"
+},
+{
+"id": "f50",
+"ty": "fill",
+"ch": 5,
+"no": 50,
+"q": "为防止数据在传输过程中被窃听或篡改，常对数据进行_______ 并配合完整性校验。",
+"ans": "加密"
+},
+{
+"id": "f51",
+"ty": "fill",
+"ch": 5,
+"no": 51,
+"q": "能够感受温度、压力等被测量并将其转换为可用信号的器件或装置，称为_______。",
+"ans": "传感器"
+},
+{
+"id": "f52",
+"ty": "fill",
+"ch": 5,
+"no": 52,
+"q": "物联网应用的基本过程可以概括为采集信息、传输信息、分析处理与________。",
+"ans": "执行控制（或提供服务）"
+},
+{
+"id": "f53",
+"ty": "fill",
+"ch": 6,
+"no": 53,
+"q": "区块链技术以其去中心化、______、可追溯的特性，为农业数据安全流通提供保障。",
+"ans": "防篡改"
+},
+{
+"id": "f54",
+"ty": "fill",
+"ch": 6,
+"no": 54,
+"q": "分布式账本由多个节点共同维护，多个节点分别保存账本数据的______。",
+"ans": "副本"
+},
+{
+"id": "f55",
+"ty": "fill",
+"ch": 6,
+"no": 55,
+"q": "区块链通过______算法确保所有节点对账本状态达成一致，避免数据不一致。",
+"ans": "共识"
+},
+{
+"id": "f56",
+"ty": "fill",
+"ch": 6,
+"no": 56,
+"q": "区块链的技术特性包括去中心化、可追溯性、防篡改、可靠性和______。",
+"ans": "透明性"
+},
+{
+"id": "f57",
+"ty": "fill",
+"ch": 6,
+"no": 57,
+"q": "通常无需准入许可、面向公众开放的区块链部署类型是______，代表有比特币、以太坊。",
+"ans": "公有链"
+},
+{
+"id": "f58",
+"ty": "fill",
+"ch": 6,
+"no": 58,
+"q": "区块链中的第一个区块通常称为______。",
+"ans": "创世区块"
+},
+{
+"id": "f59",
+"ty": "fill",
+"ch": 6,
+"no": 59,
+"q": "区块链的定义中，其链式数据结构按______顺序组合数据区块。",
+"ans": "时间"
+},
+{
+"id": "f60",
+"ty": "fill",
+"ch": 6,
+"no": 60,
+"q": "比特币等公有链采用的______，使用户可以使用地址进行交易，而不在地址中直接显示现实身份。",
+"ans": "假名机制（或地址匿名）"
+},
+{
+"id": "f61",
+"ty": "fill",
+"ch": 6,
+"no": 61,
+"q": "区块链中，后一个区块通常保存前一个区块的_______，以形成可核验的链式关联。",
+"ans": "哈希值"
+},
+{
+"id": "f62",
+"ty": "fill",
+"ch": 6,
+"no": 62,
+"q": "多个参与方按协议共同保存和更新记录，这类账本通常称为________账本。",
+"ans": "分布式"
+},
+{
+"id": "f63",
+"ty": "fill",
+"ch": 7,
+"no": 63,
+"q": "中心法则的核心路径是________通过转录生成RNA，RNA 再经翻译合成________。",
+"ans": "DNA；蛋白质"
+},
+{
+"id": "f64",
+"ty": "fill",
+"ch": 7,
+"no": 64,
+"q": "DNA 的基本组成单位是脱氧核苷酸，由磷酸、脱氧核糖和________三部分构成。",
+"ans": "碱基"
+},
+{
+"id": "f65",
+"ty": "fill",
+"ch": 7,
+"no": 65,
+"q": "三个碱基组成一个________，除终止密码子外，每个对应一种氨基酸，是遗传信息表达的基本单位。",
+"ans": "密码子"
+},
+{
+"id": "f66",
+"ty": "fill",
+"ch": 7,
+"no": 66,
+"q": "DeepMind 公司开发的________模型，通过深度学习实现蛋白质结构预测，相关研究者因此获得2024 年诺贝尔化学奖。",
+"ans": "AlphaFold"
+},
+{
+"id": "f67",
+"ty": "fill",
+"ch": 8,
+"no": 67,
+"q": "大模型的核心训练目标之一，是通过______来实现类似文字接龙的文本生成能力。",
+"ans": "下一个token 预测"
+},
+{
+"id": "f68",
+"ty": "fill",
+"ch": 8,
+"no": 68,
+"q": "在预训练大模型阶段（2020 年至今），推动模型性能跃升的关键因素之一是模型______的急剧扩大。",
+"ans": "参数规模/参数量"
+},
+{
+"id": "f69",
+"ty": "fill",
+"ch": 8,
+"no": 69,
+"q": "大模型将词或词元映射为连续数值向量的过程，称为______。",
+"ans": "词嵌入（Word Embedding）"
+},
+{
+"id": "f70",
+"ty": "fill",
+"ch": 8,
+"no": 70,
+"q": "提示词工程中，设计提示词时需要确定其结构、格式、内容和______。",
+"ans": "上下文"
+},
+{
+"id": "f71",
+"ty": "fill",
+"ch": 8,
+"no": 71,
+"q": "高效微调技术LoRA 的核心思想是通过引入______适配矩阵来减少需训练的参数数量。",
+"ans": "低秩"
+},
+{
+"id": "f72",
+"ty": "fill",
+"ch": 8,
+"no": 72,
+"q": "RAG 是______增强生成的英文缩写。",
+"ans": "检索"
+},
+{
+"id": "f73",
+"ty": "fill",
+"ch": 8,
+"no": 73,
+"q": "与需要更新模型参数的微调技术不同，______技术通过查询外部知识库来增强模型回答的准确性和时效性。",
+"ans": "RAG（检索增强生成）"
+},
+{
+"id": "f74",
+"ty": "fill",
+"ch": 8,
+"no": 74,
+"q": "在大模型的安全风险中，______是指模型生成看似合理但实则错误或虚构内容的现象。",
+"ans": "幻觉（Hallucination）"
+},
+{
+"id": "f75",
+"ty": "fill",
+"ch": 8,
+"no": 75,
+"q": "在典型的基于人类反馈的强化学习流程中，可以先收集人类对回答的偏好，再训练_______为回答提供评分信号，并据此优化语言模型。",
+"ans": "奖励模型"
+},
+{
+"id": "f76",
+"ty": "fill",
+"ch": 8,
+"no": 76,
+"q": "大模型先检索相关资料，再结合资料生成回答的方式称为________，其英文缩写是________。",
+"ans": "检索增强生成；RAG"
+}
+];</script>
+<script>window.__BIG__=[{"id": "j1", "ty": "short", "no": 1, "ch": 1, "q": "简述人工智能、机器学习与深度学习之间的关系。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "人工智能是研究如何让机器表现出感知、学习、推理、决策等智能行为的综合领域；机器学习是实现人工智能的重要技术路线之一，强调从数据中学习规律；深度学习是机器学习的重要分支，通常利用多层神经网络从大量数据中学习复杂特征。", "indent": 0, "mono": false}]}, {"id": "j2", "ty": "short", "no": 2, "ch": 1, "q": "为什么1956 年达特茅斯会议常被视为人工智能学科诞生的重要标志？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "因为该会议围绕“人工智能”这一研究主题开展讨论，聚集了相关领域代表性学者，推动人工智能从分散思想走向相对明确的研究方向，因此通常被视为AI 学科形成的重要节点。", "indent": 0, "mono": false}]}, {"id": "j3", "ty": "short", "no": 3, "ch": 1, "q": "请举例说明生成式人工智能的两类应用，并说明使用时应注意的问题。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "示例：一是文本生成，如写作辅助、摘要生成、问答系统；二是图像或代码生成，如海报生成、代码补全。使用时应注意事实核查、版权与隐私保护、避免学术不端、识别偏见和幻觉风险。", "indent": 0, "mono": false}]}, {"id": "j4", "ty": "short", "no": 4, "ch": 1, "q": "从数据、任务和使用者三个方面，说明开发校园垃圾分类系统需要做哪些准备。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "收集校园常见垃圾在不同光照、背景下的图片；确定分类标准和输出类别；了解使用者的操作方式，并设计清楚的提示与纠错入口。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "答案应把技术准备与实际使用需求联系起来，例子合理即可。", "indent": 0, "mono": false}]}, {"id": "j5", "ty": "short", "no": 5, "ch": 1, "q": "请分别举出人工智能在本专业中辅助“感知”和辅助“决策”的一个例子，并说明它们各自产生什么结果。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "例如农业中，感知可识别叶片病斑，输出病斑类别或位置；决策可制定灌溉建议，输出灌溉时机或水量方案。其他专业的合理例子也可。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "感知侧重获取和识别信息，决策侧重根据目标与信息选择行动。", "indent": 0, "mono": false}]}, {"id": "j6", "ty": "short", "no": 6, "ch": 2, "q": "请简述数据集、样本、特征、标签、模型之间的关系，并结合人脸识别例子说明。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据集是一组数据的集合，样本是其中的一条具体数据；特征是对样本的数值化描述，标签是希望模型预测的目标；模型是学习特征到标签之间映射关系的函数。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "在人脸识别中，数据集可以是一批人脸照片；一张照片是一个样本；眼睛间距、鼻梁高度、关键点坐标等是特征；“机主/非机主”是标签；训练得到的人脸识别函数就是模型。", "indent": 0, "mono": false}]}, {"id": "j7", "ty": "short", "no": 7, "ch": 2, "q": "请简述训练集、验证集和测试集的区别。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "训练集用于学习模型参数，例如神经网络权重和偏置。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "验证集用于比较不同模型或超参数配置，如学习率、正则化强度和模型复杂度。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "测试集用于在训练完成后评估模型在未见数据上的泛化能力，不能参与训练和调参。", "indent": 0, "mono": false}]}, {"id": "j8", "ty": "short", "no": 8, "ch": 2, "q": "请简述机器学习三要素及其作用。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "模型：定义输入与输出之间的函数关系，例如线性模型、决策树、神经网络。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "学习准则：衡量模型预测好坏，通常由损失函数或目标函数表示。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "优化算法：根据学习准则调整模型参数，使损失函数尽可能小，例如梯度下降。", "indent": 0, "mono": false}]}, {"id": "j9", "ty": "short", "no": 9, "ch": 2, "q": "请比较分类、回归和聚类三类任务的区别，并各举一个例子。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "分类用于预测离散类别，如判断邮件是否为垃圾邮件。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "回归用于预测连续数值，如根据面积、地段预测房价。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "聚类用于在无标签数据中发现自然分组，如根据购买行为划分用户群体。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "三者都试图从数据中发现规律，但监督信息和输出形式不同：分类与回归通常需要标签，聚类通常不需要标签。", "indent": 0, "mono": false}]}, {"id": "j10", "ty": "short", "no": 10, "ch": 2, "q": "请说明“训练误差小”为什么不一定代表模型泛化能力强。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "训练误差小只说明模型在已见样本上表现好，但模型可能只是记住了训练数据中的细节和噪声。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "如果模型过于复杂，可能出现过拟合，即训练集表现很好，但对新样本预测较差。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "因此还需要通过验证集和测试集评估模型在未见数据上的表现。", "indent": 0, "mono": false}]}, {"id": "j11", "ty": "short", "no": 11, "ch": 2, "q": "请简述SVM 中“决策边界、间隔、支持向量、软间隔”的含义。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "决策边界是把不同类别样本分开的线、面或超平面。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "间隔是决策边界到两侧关键样本的距离，SVM 希望间隔尽可能大。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "支持向量是决定分类边界位置的关键训练样本，通常位于间隔边界上或软间隔内。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "软间隔允许少量样本违反间隔约束或被误分，以应对噪声、异常值和非完全线性可分数据。", "indent": 0, "mono": false}]}, {"id": "j12", "ty": "short", "no": 12, "ch": 2, "q": "请说明逻辑回归为什么适合输出“患病概率”一类问题。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "逻辑回归将线性组合结果输入Sigmoid 函数，把输出压缩到0 到1 之间。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "这个输出可以解释为某个样本属于正类的概率，例如患者患病的概率。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "与只给出硬分类边界的模型相比，逻辑回归更适合需要概率解释的二分类场景。", "indent": 0, "mono": false}]}, {"id": "j13", "ty": "short", "no": 13, "ch": 2, "q": "请简述传统机器学习在交通拥堵预测案例中的主要瓶颈。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "第一，依赖人工设计特征，需要专家提前列出时间、天气、节假日、事故等影响因素，容易遗漏。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "第二，难以直接处理图像、音频、时序信号等高维非结构化数据。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "第三，模型容量有限，数据规模继续增大后性能可能趋于饱和。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "第四，动态适应性较差，面对突发暴雨、临时道路维修等新情况时可能失效。", "indent": 0, "mono": false}]}, {"id": "j14", "ty": "short", "no": 14, "ch": 2, "q": "请说明深度学习相对传统机器学习的优势与不足。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "优势：深度学习能够自动学习特征，减少人工特征工程；能够处理图像、语音、文本、时序等高维复杂数据；在大规模数据和动态场景中通常具有更强的拟合和泛化能力。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "不足：深度学习模型常存在黑箱效应，可解释性较弱；训练成本高，对算力、存储和数据规模要求较高；如果数据质量差或标注不足，模型效果也会受限。", "indent": 0, "mono": false}]}, {"id": "j15", "ty": "short", "no": 15, "ch": 2, "q": "请简述特征工程与表征学习的区别。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "特征工程是“人教机器理解数据”，由人根据经验设计特征转换规则，过程较透明，但依赖专家经验，跨场景迁移成本高。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "表征学习是“机器自主理解数据”，由模型从原始数据中自动学习多层次特征，适合复杂数据和跨模态任务，但通常需要更多数据和计算资源。", "indent": 0, "mono": false}]}, {"id": "j16", "ty": "short", "no": 16, "ch": 2, "q": "在图像分类任务中，现有4 张待分类的图片，其标注类别依次为：[\"猫\", \"狗\", \"猫\", \"鸟\"]。请基于独热编码规则，完成以下要求： （1）请写出上述四张图片的类别标签对应的独热编码，并说明所采用的类别顺序； （2）请简述在图像分类场景下，为何使用独热编码？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（1）独热编码具体步骤及结果", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "步骤1：确定唯一类别及数量", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "从类别列表中提取所有唯一类别：[\"猫\", \"狗\", \"鸟\"]，共3 个类别，因此每个类别的独热编码向量长度为3。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "步骤2：为每个类别分配二进制向量", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "按“猫→狗→鸟” 的顺序（顺序可自定义，需保持一致），为每个类别分配独热向量：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "“猫”：[1, 0, 0]（第1 位为1，对应“猫” 类别）；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "“狗”：[0, 1, 0]（第2 位为1，对应“狗” 类别）；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "“鸟”：[0, 0, 1]（第3 位为1，对应“鸟” 类别）。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "步骤3：生成编码矩阵", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "按原图片类别顺序替换为对应向量，最终编码矩阵如下：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "[1, 0, 0],  # 第1 张图（猫）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "[0, 1, 0],  # 第2 张图（狗）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "[1, 0, 0],  # 第3 张图（猫）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "[0, 0, 1],  # 第4 张图（鸟）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）图像分类任务中，类别（如“猫”“狗”“鸟”）是离散的文本型标签，无法直接被机器学习模型（如神经网络）处理。独热编码将这类离散类别标签转换为二进制向量形式，既避免了将类别编号（如猫= 1、狗= 2）直接当作连续数值时引入的大小关系，又能明确表示每个样本的目标类别，适配分类模型的损失计算（如交叉熵损失）和输出层预测逻辑。", "indent": 0, "mono": false}]}, {"id": "j17", "ty": "short", "no": 17, "ch": 2, "q": "对没有病害标签的叶片图片进行聚类，得到3 个簇。怎样判断这些簇分别反映了什么差异？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "查看各簇的代表性图片，比较颜色、形状、光照、背景和生长阶段等特征，再结合病害知识或专家标注解释分组。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "聚类按特征相似性分组，解释簇的含义需要结合样本内容和任务知识。", "indent": 0, "mono": false}]}, {"id": "j18", "ty": "short", "no": 18, "ch": 2, "q": "采用能够自动学习特征的深度学习模型后，开发人员还需要完成哪些主要工作？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "明确任务与输出目标，收集有代表性的数据，检查标签和数据质量，选择训练方式，并评价模型在新数据上的效果。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "自动特征学习承担的是从数据中学习表示的工作，任务设计、数据准备和效果评价仍是开发流程的重要环节。", "indent": 0, "mono": false}]}, {"id": "j19", "ty": "short", "no": 19, "ch": 2, "q": "某模型总把傍晚拍摄的叶片判断错误。请从数据和评价两个方面提出改进思路。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "数据方面补充不同傍晚光照条件下的图片，检查标签和图像质量；评价方面分别统计白天、傍晚等条件下的效果，比较改进前后的结果。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "分场景评价有助于找到问题集中的条件，再有针对性地补充数据。", "indent": 0, "mono": false}]}, {"id": "j20", "ty": "short", "no": 20, "ch": 3, "q": "解释语义分割与实例分割的区别。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "语义分割是像素级分类，为每个像素分配类别标签，相同类别的所有像素具有相同标签，无法区分同类别的不同个体。实例分割在语义分割基础上进一步区分不同个体，为每个目标实例分配唯一标识，既要分类又要分割出独立实例。实例分割难度更高，需要同时解决检测和分割问题。", "indent": 0, "mono": false}]}, {"id": "j21", "ty": "short", "no": 21, "ch": 3, "q": "解释池化操作的目的和常见类型。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "池化操作的目的是降低特征图的空间维度，减少后续计算量及全连接层的参数量，增强模型对小幅平移的鲁棒性，有助于缓解过拟合。常见类型包括：最大池化（Max Pooling）取窗口内最大值，平均池化（Average Pooling）取窗口内平均值，全局池化（Global Pooling）对整个特征图进行池化操作。", "indent": 0, "mono": false}]}, {"id": "j22", "ty": "short", "no": 22, "ch": 3, "q": "什么是卷积操作？简述其在图像处理中的作用。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "卷积是一种数学运算，在图像处理中通过卷积核（滤波器）与图像局部区域对应元素相乘并求和。作用包括：特征提取（边缘、纹理检测）、降噪、图像增强、模式识别等。卷积能够在不同位置检测相同的局部特征，是CNN 的核心操作；输入平移时，相应特征通常也会平移，不能直接理解为输出保持不变。", "indent": 0, "mono": false}]}, {"id": "j23", "ty": "short", "no": 23, "ch": 3, "q": "简述卷积神经网络中卷积层、池化层和全连接层的作用。", "qblocks": [], "a": [{"k": "p", "label": "答案要点：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "卷积层：负责特征提取，通过卷积核与输入进行卷积操作，检测局部特征如边缘、纹理等；具有参数共享和局部连接的特性", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "池化层：减少特征图尺寸和后续计算量，有助于增强对小幅平移的鲁棒性；若后续连接全连接层，还能减少其参数数量；常用最大池化和平均池化", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "全连接层：将特征图展平后进行分类或回归，位于网络末端，起到决策作用", "indent": 0, "mono": false}]}, {"id": "j24", "ty": "short", "no": 24, "ch": 3, "q": "简述图像分类和目标检测任务的区别", "qblocks": [], "a": [{"k": "p", "label": "答案要点：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "图像分类：主要针对整张图像进行整体分析，其目标是将输入图像分配到一个或多个预定义的类别标签，而不涉及目标的具体位置定位。例如，将一张包含猫的图像分类为“猫”类别。将人脸图像分类到特定身份、将单个字符图像识别为相应字符，都可以视为图像分类任务。完整的光学字符识别（OCR）系统还可能包含文字检测和序列识别等环节。图像分类适合于需要全局判断场景或物体类型的应用，但不直接输出图像中各目标的位置。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "目标检测：不仅分类目标的类别，还需要同时识别图像中特定目标的位置（通常通过边界框定位），并可能处理多个目标。例如，在一幅街景图像中检测出车辆的位置和类别（如“汽车”）。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "细分任务包括人脸检测、行人检测或病虫害检测等。它适用于需要精确定位和多目标识别的场景，如自动驾驶或安防监控，但计算复杂度更高，面临小目标、遮挡和光照变化等挑战。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "总的来说，图像分类聚焦于“是什么”（类别判断），而目标检测强调“是什么、在哪里”（类别+位置），前者是后者的基础，许多计算机视觉任务（如图像分割）也以此扩展。", "indent": 0, "mono": false}]}, {"id": "j25", "ty": "short", "no": 25, "ch": 3, "q": "简述目标检测和目标跟踪任务的区别", "qblocks": [], "a": [{"k": "p", "label": "答案要点：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "目标检测（Object Detection）和目标跟踪（Object Tracking）是计算机视觉中的两个常见任务，它们在处理对象识别时有显著区别：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "目标检测：可针对单张图像或视频中的各帧，旨在识别图像中目标的位置（通常通过边界框定位）和类别。例如，在一幅图像中检测出车辆、行人或病虫害等对象的位置和类型。通常不要求事先指定这些目标在当前图像中的位置，焦点在于“发现和分类”。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "目标跟踪：主要针对视频序列或动态场景，在连续帧中定位同一目标，并追踪其运动轨迹。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "例如，给定第一帧中某个行人的位置后，在后续帧中持续跟踪该行人；也可以结合逐帧检测结果关联同一目标。焦点在于“持续跟踪和保持目标身份一致”，需要处理外观变化、遮挡和实时性等挑战。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "总的来说，目标检测是“一次性识别”，而目标跟踪是“时序连续跟踪”，前者常用于静态分析，后者适用于动态监控场景。", "indent": 0, "mono": false}]}, {"id": "j26", "ty": "short", "no": 26, "ch": 3, "q": "简述计算机是如何\"看\"图像的？与人类视觉有什么不同？", "qblocks": [], "a": [{"k": "p", "label": "答案要点：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（1）计算机看图像的方式：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "将图像转换为数字矩阵", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "每个像素用数字表示颜色和亮度", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "通过数学计算分析这些数字", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）与人类视觉的不同：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "人类：直接感知，有情感和经验", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "计算机：数字计算，基于统计规律", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "人类：可以理解抽象概念", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "计算机：需要大量样本学习", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "人类：具有创造性和想象力", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "计算机：按照程序逻辑执行", "indent": 0, "mono": false}]}, {"id": "j27", "ty": "short", "no": 27, "ch": 3, "q": "鱼群视频分析系统在每一帧中都检测出了鱼的位置。要进一步得到每条鱼的连续运动轨迹，还需要完成什么工作？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "把不同帧中属于同一条鱼的检测结果关联起来，保持个体身份一致，并处理遮挡、相似外观和运动变化。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "目标检测提供各帧中的目标位置，目标跟踪还需解决跨帧对应关系，才能形成每个个体的运动轨迹。", "indent": 0, "mono": false}]}, {"id": "j28", "ty": "short", "no": 28, "ch": 3, "q": "为什么一张照片中的同一物体移动了位置，卷积核仍能用于提取它的局部特征？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "同一卷积核在图像各位置使用相同的权重。当相似局部图案出现在新位置时，卷积核仍能计算出相应响应。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "关键在于卷积核滑动和权重共享，回答这两点即可。", "indent": 0, "mono": false}]}, {"id": "j29", "ty": "short", "no": 29, "ch": 4, "q": "什么是特征编码，常见的特征编码有哪些？", "qblocks": [], "a": [{"k": "p", "label": null, "text": "特征编码：是将非数值型数据（如分类数据）转换为数值形式的过程，以便机器学习模型能够处理。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "常见的特征编码有独热编码和标签编码。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "独热编码：将分类变量转换为二进制向量。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "标签编码：将每个类别映射为一个整数。", "indent": 0, "mono": false}]}, {"id": "j30", "ty": "short", "no": 30, "ch": 4, "q": "农业大数据分析通常包含哪些关键步骤？", "qblocks": [], "a": [{"k": "p", "label": null, "text": "一个完整的农业大数据分析流程，通常包括：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据收集：从各种来源获取数据，如传感器、遥感、气象站、市场交易记录等", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据预处理/清洗：处理缺失值、异常值，进行数据转换和标准化，确保数据质量", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据存储与管理：使用分布式文件系统（如HDFS）、数据库或数据仓库等技术存储和管理海量数据", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据分析与建模：应用统计分析、机器学习、数据挖掘等技术从数据中提取知识、构建预测模型等", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "数据可视化与解读：将分析结果以图表、地图等直观形式展现，帮助用户理解和决策", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "决策与应用：将分析结果应用于实际农业生产、经营和管理中，创造价值。", "indent": 0, "mono": false}]}, {"id": "j31", "ty": "short", "no": 31, "ch": 4, "q": "合并两个地区的销售数据时，发现部分记录缺失销售额、同一订单出现两次、金额单位分别使用“元”和“万元”。请分别说明应考虑的预处理操作。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "缺失销售额应先核查来源，视情况补全、合理填补或剔除不可用记录，并说明处理方式；重复订单应根据可靠的订单标识核查并去重，避免重复统计；金额应统一单位，例如把万元转换为元后再汇总和建模。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "三类问题分别需要缺失值处理、重复记录核查和单位统一，处理前应先明确各字段的实际含义。", "indent": 0, "mono": false}]}, {"id": "j32", "ty": "short", "no": 32, "ch": 4, "q": "某分类任务中，漏掉正类和把负类误报为正类都会产生代价。请说明精确率和召回率分别从什么角度反映模型表现。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "精确率看预测为正的样本中有多少真正为正；召回率看实际为正的样本中有多少被找出来。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "前者的分母是预测正类数，后者的分母是实际正类数。", "indent": 0, "mono": false}]}, {"id": "j33", "ty": "short", "no": 33, "ch": 5, "q": "简要说明物联网三层体系结构及各层主要功能。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "（答出要点即可）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "感知层：通过传感器、摄像头等设备感知和采集物理世界的各种信息，实现对环境和对象状态的实时监测。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "传输层：利用互联网、移动通信网络、专用物联网网络等，完成感知数据的传输、路由和转发，实现各类设备与平台之间的互联互通。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "应用层：面向具体业务场景，将采集和传输来的数据进行处理、分析和展示，为智能家居、智慧城市、工业互联网等提供应用服务和决策支持。", "indent": 0, "mono": false}]}, {"id": "j34", "ty": "short", "no": 34, "ch": 5, "q": "某温室既使用物联网设备，又使用人工智能模型预测未来一小时的温度。请分别说明物联网与人工智能在该系统中的主要作用，并说明二者如何配合。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "物联网负责采集温度等信息、传输数据和控制指令，并连接风机、天窗等设备。人工智能模型根据历史及当前数据学习规律，预测未来温度。系统将预测结果与管理要求结合，生成调控建议或指令，由设备执行，并继续监测效果。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "回答应区分“感知与连接”和“从数据中分析、预测”两类作用，同时说明数据、模型和执行设备之间的联系。也可采用其他合理表述。", "indent": 0, "mono": false}]}, {"id": "j35", "ty": "short", "no": 35, "ch": 5, "q": "智能灌溉系统发出开阀指令后，为什么还要继续测量土壤水分？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "继续测量可以观察灌溉后的实际变化，判断供水是否达到目标，并据此调整或停止灌溉。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "这体现了用监测结果检查执行效果的反馈过程。", "indent": 0, "mono": false}]}, {"id": "j36", "ty": "short", "no": 36, "ch": 6, "q": "区块链的定义是什么？", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "区块链是按照时间顺序将数据区块以顺序相连的方式组合成的一种链式数据结构，并利用密码学和共识机制使记录难以被篡改或伪造的分布式账本。", "indent": 0, "mono": false}]}, {"id": "j37", "ty": "short", "no": 37, "ch": 6, "q": "分布式账本工作机制是什么？", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "多副本存储：分布式账本由多个节点共同维护，多个节点分别保存账本数据的副本。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "共识机制：通过共识算法确保所有节点对账本状态达成一致，避免数据不一致。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "防篡改：单个节点擅自修改自己的账本副本，不会直接改变其他节点认可的账本。哈希关联和共识验证使已确认记录难以被擅自修改。", "indent": 0, "mono": false}]}, {"id": "j38", "ty": "short", "no": 38, "ch": 6, "q": "区块链的技术特性有哪些？", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "去中心化——区块链网络采用无中心或弱中心的分布式架构，由多个节点共同承担维护网络和账本数据的责任。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "可追溯性——通过区块链网络的块链式结构可以有效追溯任意一笔交易从当前状态到起源处的流转情况。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "防篡改——区块链分布式账本由全网节点共同存储和维护，使用多种技术保证了区块链中数据的难以篡改和不可否认。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "可靠性——多个节点保存账本副本，配合共识和容错机制，在允许的故障范围内保持记录与服务可用；但账本一致不等于上链前的数据一定真实。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "透明性——区块链网络中的交易规则由所有节点认可、公开透明并共同维护,按照既定规则对交易合法性进行验证并打包上链。", "indent": 0, "mono": false}]}, {"id": "j39", "ty": "short", "no": 39, "ch": 6, "q": "区块链存证怎样帮助核对文件是否被修改？要调查文件记载的事情是否真实，还应检查什么？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "比较存证哈希与文件重新计算的哈希，可帮助核对文件内容是否改变；调查事情的真实性还应检查信息来源、采集过程和相关证据。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "内容完整性与现实真实性是两项核查任务，使用的证据各有侧重。", "indent": 0, "mono": false}]}, {"id": "j40", "ty": "short", "no": 40, "ch": 6, "q": "哈希和加密在用途上有什么区别？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "哈希常把内容生成摘要，用于核对完整性；加密把明文变成密文，由具备相应密钥的一方解密，主要用于保护信息机密性。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "两者解决的问题不同：哈希关注内容核验，加密关注信息保密。", "indent": 0, "mono": false}]}, {"id": "j41", "ty": "short", "no": 41, "ch": 7, "q": "请举例人工智能技术在生物信息学中有哪些主要应用？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "开放性题目。没有固定答案。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "人工智能在生物信息学中的应用已覆盖基因组学、蛋白质研究、疾病诊断、药物研发等多个核心领域，借助深度学习、机器学习等技术高效处理海量生物数据，以下是结合具体案例的主要应用举例：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（1）蛋白质结构与功能预测:这是AI 在生物信息学领域极具突破性的应用方向。DeepMind 的AlphaFold2 堪称里程碑式成果，它融合注意力机制等深度学习技术，可较准确地预测许多蛋白质的三维结构，在蛋白质结构预测方面取得了重大突破，但这不等于完整揭示了蛋白质折叠过程。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）分子育种：在分子育种领域，AI 技术贯穿基因筛选、性状评估、杂交育种、基因编辑优化等多个关键环节，既能精准挖掘基因功能、缩短育种周期，又能降低人工成本；可结合具体案例分析。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（3）疾病诊断：在疾病诊断领域，AI 依托生物信息学中的基因序列、病理图像、电子病历等数据，实现了对感染病、癌症、罕见病等多种病症的精准检测与辅助诊断，大幅提升诊断效率并减少误诊，可举一些具体应用案例：如AlphaMissense 是谷歌DeepMind 基于AlphaFold 改进的AI 模型，它聚焦错义变异的致病性预测，在生物信息学领域为遗传病诊断、基因功能研究等提供关键支撑，极大弥补了人类对多数基因变异临床意义认知不足的短板。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（4）药物研发与设计：AI 大幅缩短了药物研发周期，降低研发成本，覆盖从靶点筛选到分子设计的全流程。在虚拟筛选环节，基于分子图的图神经网络能对化合物库快速打分筛选，筛选出具有潜在活性的化合物；生成对抗网络、变分自编码器、Transformer 等模型可从头生成新颖的分子结构，例如基于Transformer 的MolGPT 可生成具有指定性质的候选分子。另外，AI 还可预测药物的吸收、分布、代谢等ADMET 性质，且能通过强化学习优化药物的逆合成路径，为药物合成提供高效可行的方案。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（5）生物医学文献与知识挖掘：大语言模型为生物医学文献处理和知识提取提供了新方式。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "ChatGPT 等模型可作为“AI 阅读器”，快速总结生物医学文献核心内容，整理数据库信息，还可结合文本嵌入模型生成语义特征向量，辅助生物医学文献检索。", "indent": 0, "mono": false}]}, {"id": "j42", "ty": "short", "no": 42, "ch": 7, "q": "为什么在已经有实验测定方法的情况下，仍需要发展基于人工智能的蛋白质结构预测？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "蛋白质序列数据数量大，逐一测定结构需要较多时间、经费和实验条件。AI 预测可用于大规模初步分析、选择研究对象和提出结构假设，实验测定用于进一步检验。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "预测与实验在研究流程中各有作用，回答应说明规模、成本和研究用途。", "indent": 0, "mono": false}]}, {"id": "j43", "ty": "short", "no": 43, "ch": 7, "q": "生物信息学为什么需要计算机和统计方法？请从数据规模与分析任务两个方面说明。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "生物测序等技术产生大量复杂数据，需要计算机完成存储、检索和批量计算；统计方法用于比较样本、发现规律并评估分析结果。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "回答应把数据处理需求与分析目的联系起来。", "indent": 0, "mono": false}]}, {"id": "j44", "ty": "short", "no": 44, "ch": 8, "q": "解释什么是大模型的“注意力机制”（Attention Mechanism）？", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "（言之有理即可）注意力机制是一种让大模型在处理信息（如续写文本）时，能够模仿人类“划重点”的能力。它不会平等地看待句子中的所有词语，而是学会判断哪些词语或上下文信息对于当前任务更为关键和重要，从而赋予相关信息更高的权重，并按这些权重整合信息。这使得模型能够更好地理解词语之间的长距离依赖关系，生成更通顺、更符合逻辑的内容。", "indent": 0, "mono": false}]}, {"id": "j45", "ty": "short", "no": 45, "ch": 8, "q": "DeepSeek R1 模型对大模型行业产生了重大影响，请列举其几个方面影响。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "（1）促进开放研究与应用：发布模型权重和技术报告，方便研究者与开发者使用和改进。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）降低部分应用门槛：提供API 服务及较小的蒸馏模型，为不同资源条件下的应用提供选择。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（3）推动技术探索：展示强化学习提升推理能力的潜力，促进业界关注模型能力、使用成本与效率之间的平衡。", "indent": 0, "mono": false}]}, {"id": "j46", "ty": "short", "no": 46, "ch": 8, "q": "简述微调（Fine-tuning）技术与检索增强生成（RAG）技术的主要区别（至少两点）。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "（1）核心机制不同：微调是通过引入特定领域数据对模型内部的参数进行更新，让模型本身学习新知识或风格；而RAG 是在模型外部连接一个知识库，通过检索相关信息来辅助生成答案，可在不改变模型本身参数的情况下使用。（2）知识更新方式不同：微调后，知识被固化在模型内部，更新知识需要重新微调；RAG 的知识存在于外部知识库中，更新知识只需更新知识库，更加灵活高效，尤其适合动态知识环境。（3）适用场景不同：微调更适合用于定制模型风格、矫正思维模式或深度植入某一领域知识；RAG 更适合用于需要访问最新、特定或海量外部文档信息的问答或分析任务。", "indent": 0, "mono": false}]}, {"id": "j47", "ty": "short", "no": 47, "ch": 8, "q": "阐述大模型面临的一种典型安全风险并举例说明。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "模型“幻觉”风险。这是大模型应用中的一种典型风险。由于大模型本质上基于概率进行文本生成，当它遇到知识盲区或模糊问题时，可能生成一个看似合理、连贯但事实上错误或虚构的答案，而非明确表示不确定。例如，模型可能在不具备准确历史知识的情况下，生成诸如“秦始皇使用iPhone”这类违背事实的陈述。这种“幻觉”输出具有很大的误导性，特别是在医疗、法律、新闻等严肃领域，可能带来严重后果。", "indent": 0, "mono": false}]}, {"id": "j48", "ty": "short", "no": 48, "ch": 8, "q": "模型生成了一段课程报告，并列出三篇看似规范的参考文献。正式使用前，你应如何核验这些文献及报告中的相关结论？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "核查论文题名、作者、年份是否对应真实文献；查阅原文，检查文献是否支持报告中的结论；更正错误引用，删除虚构引用，补充适当来源。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "核验引用包括查明文献是否存在，以及所引内容是否支持相应结论。", "indent": 0, "mono": false}]}, {"id": "j49", "ty": "short", "no": 49, "ch": 8, "q": "一个智能体回复“已经查询最新通知”。请列出检查查询是否完成、结果是否有效的三项依据。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "检查是否实际调用查询工具，返回结果是否包含相应通知及来源和时间，最终回答是否依据该通知内容。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "工具调用记录、返回材料和回答内容共同构成检查依据。", "indent": 0, "mono": false}]}, {"id": "j50", "ty": "short", "no": 50, "ch": 8, "q": "把“帮我写点东西”改成一个适合生成活动邀请函的提示词，至少写清活动信息、对象和格式。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "例如：请为本校学生写一封校园摄影展邀请函。展览于12 月8 日14 时在图书馆大厅举行，语气亲切，正文约150 字，包含时间、地点和参加方式。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "答案应把模糊请求转为具有明确内容和输出要求的任务。活动细节可自行合理设置。", "indent": 0, "mono": false}]}, {"id": "c1", "ty": "calc", "no": 1, "ch": 2, "q": "训练集有960 个样本，批量大小为32，每处理一个批次更新一次模型参数；每个Epoch 恰好遍历全部样本一次，不重复也不丢弃样本。（1）每个Epoch 更新多少次？（2）训练5 个Epoch共更新多少次？（3）若批量大小改为64，仍训练5 个Epoch，共更新多少次？两种情况下处理的样本总次数是否相同？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）30 次。（2）150 次。（3）75 次；处理的样本总次数相同，均为4800 次。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "批量大小为32 时，每个Epoch 的更新次数为960÷32＝30，5 个Epoch 为30×5＝150。批量大小为64 时，每个Epoch 为960÷64＝15，5 个Epoch 为75。两者都完整遍历训练集5 次，处理的样本总次数均为960×5＝4800。", "indent": 0, "mono": false}]}, {"id": "c2", "ty": "calc", "no": 2, "ch": 2, "q": "某温度预测任务的两个真实值为10 和20。模型甲的预测值为12 和18，模型乙的预测值为10和23。规定平均平方误差为“各样本预测误差的平方之和÷样本数”。（1）计算两个模型的平均平方误差。（2）仅按这一指标，应选择哪个模型？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）模型甲为4，模型乙为4.5。（2）模型甲。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "模型甲的平均平方误差为［（12－10）²＋（18－20）²］÷2＝（4＋4）÷2＝4。模型乙为［（10－10）²＋（23－20）²］÷2＝（0＋9）÷2＝4.5。甲的平均平方误差较小。平方误差会对较大的单次偏差施加更大的惩罚。", "indent": 0, "mono": false}]}, {"id": "c3", "ty": "calc", "no": 3, "ch": 2, "q": "一个分类集成模型由5 个分类器组成，采用等权多数投票。对同一样本，5 个分类器依次预测为“健康、病害、病害、健康、病害”。（1）各类别分别获得多少票？（2）集成模型输出什么类别？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "健康2 票，病害3 票；集成模型输出“病害”。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "统计各类别票数，取票数最多的类别作为集成预测结果。", "indent": 0, "mono": false}]}, {"id": "c4", "ty": "calc", "no": 4, "ch": 2, "q": "某训练集有120 个样本，每批处理20 个样本，每批更新一次参数。完整遍历训练集一次需要更新多少次？连续训练3 个Epoch 需要更新多少次？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "一次6 次，3 个Epoch 共18 次。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "每个Epoch 有120÷20＝6 个批次；3 个Epoch 共有6×3＝18 次更新。", "indent": 0, "mono": false}]}, {"id": "c5", "ty": "calc", "no": 5, "ch": 2, "q": "某回归模型为y＝2x＋1。输入x＝3 时，预测值是多少？若真实值为8，按“平方误差＝（预测值－真实值）的平方”计算该样本的平方误差。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "预测值为7，平方误差为1。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "预测值为2×3＋1＝7；平方误差为（7－8）的平方，即1。", "indent": 0, "mono": false}]}, {"id": "c6", "ty": "calc", "no": 6, "ch": 3, "q": "已知一个3×3 的卷积核对5×5 的图像进行卷积操作，步长为1，无零填充（padding）。请计算输出特征图的尺寸。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "使用公式：输出尺寸= (输入尺寸- 卷积核尺寸) / 步长+ 1", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "输出尺寸= (5 - 3) / 1 + 1 = 3", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "所以输出特征图尺寸为3×3", "indent": 0, "mono": false}]}, {"id": "c7", "ty": "calc", "no": 7, "ch": 3, "q": "对于给定输入序列X = [3, 1, 4, 2, 5, 7]，使用卷积核K = [1, 2, 1]进行等宽卷积操作，请写出卷积结果序列Y。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "Y = [7, 9, 11, 13, 19, 19]", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "等宽卷积要求输出序列长度与输入序列长度相同。卷积核长度为3，因此在输入序列两端各补1 个0，得到Xp = [0, 3, 1, 4, 2, 5, 7, 0]。由于K = [1, 2, 1] 是对称卷积核，翻转后仍为[1, 2, 1]。按窗口大小3 滑动计算：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[0] = 0×1 + 3×2 + 1×1 = 7；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[1] = 3×1 + 1×2 + 4×1 = 9；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[2] = 1×1 + 4×2 + 2×1 = 11；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[3] = 4×1 + 2×2 + 5×1 = 13；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[4] = 2×1 + 5×2 + 7×1 = 19；", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y[5] = 5×1 + 7×2 + 0×1 = 19。", "indent": 0, "mono": false}]}, {"id": "c8", "ty": "calc", "no": 8, "ch": 3, "q": "某4×4 特征图各行依次为［1，3，2，4］、［5，7，6，8］、［2，4，1，3］、［6，8，5，7］。采用2×2 窗口、步长2、不填充，分别做最大池化和平均池化。（1）写出两个输出矩阵。 （2）输出中的数值个数由多少个减为多少个？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）最大池化结果各行为［7，8］、［8，7］；平均池化结果各行为［4，5］、［5，4］。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）由16 个减为4 个。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "4×4 输入被划分为4 个互不重叠的2×2 窗口。左上窗口为1、3、5、7，最大值7，平均值4；右上窗口为2、4、6、8，最大值8，平均值5；左下窗口为2、4、6、8，最大值8，平均值5；右下窗口为1、3、5、7，最大值7，平均值4。两个输出矩阵均为2×2。", "indent": 0, "mono": false}]}, {"id": "c9", "ty": "calc", "no": 9, "ch": 3, "q": "比较两种不含偏置的网络层。甲层把6 个输入数值分别连接到4 个输出，每条连接有独立权重。乙层用一个长度为3 的卷积核，以步长1、不填充的方式在这6 个输入上滑动，同一卷积核在各位置共享权重。（1）甲层有多少个独立权重？（2）乙层产生多少个输出，有多少个独立权重？（3）乙层为什么不需要为每个位置重新设置权重？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）24 个。（2）4 个输出，3 个独立权重。（3）因为同一个卷积核在各位置共享使用同一组权重。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "甲层有6×4＝24 个独立权重。乙层窗口覆盖第1—3、2—4、3—5、4—6 个输入，共4 个输出位置，各位置共享3 个卷积核权重。", "indent": 0, "mono": false}]}, {"id": "c10", "ty": "calc", "no": 10, "ch": 3, "q": "一个2×2 的池化窗口，第一行为［2，4］，第二行为［6，8］。请分别计算最大池化值和平均池化值。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "最大池化值为8，平均池化值为5。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "最大值为8；平均值为（2＋4＋6＋8）÷4＝5。", "indent": 0, "mono": false}]}, {"id": "c11", "ty": "calc", "no": 11, "ch": 3, "q": "一个2×2 的窗口，第一行为［1，3］，第二行为［2，6］。原窗口的最大池化值和平均池化值各是多少？若每个数都增加2，两个池化结果分别变为多少？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "原结果为6 和3；增加后为8 和5。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "原最大值为6，平均值为（1＋3＋2＋6）÷4＝3。增加后窗口为［3，5；4，8］，最大值为8，平均值为5。", "indent": 0, "mono": false}]}, {"id": "c12", "ty": "calc", "no": 12, "ch": 3, "q": "特征图为［1，2，3；4，5，6；7，8，9］。采用2×2 窗口、步长1、不填充做最大池化。请按行写出输出矩阵。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "输出矩阵为［5，6；8，9］。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "四个窗口的最大值依次为5、6、8、9，形成2×2 输出。相邻窗口有重叠。", "indent": 0, "mono": false}]}, {"id": "c13", "ty": "calc", "no": 13, "ch": 3, "q": "一张叶片的分割结果包含100 个叶片像素，其中病斑区域占25 个像素。按“病斑像素数÷叶片像素数×100%”计算病斑面积比例。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "25%。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "25÷100×100%＝25%。分母应使用叶片区域像素数。", "indent": 0, "mono": false}]}, {"id": "c14", "ty": "calc", "no": 14, "ch": 4, "q": "某特征采用最小—最大归一化，规则为“归一化值＝（原值－最小值）÷（最大值－最小 值）”。已确定最小值为20、最大值为60。（1）原值20、40、60 归一化后分别是多少？（2）这一变换是否改变三个值的大小顺序？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）0、0.5、1。（2）不改变。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "分别计算（20－20）÷40＝0、（40－20）÷40＝0.5、（60－20）÷40＝1。分母为固定正数，因此原来的大小顺序保持不变。归一化主要改变数值尺度，而非给样本重新分配类别。", "indent": 0, "mono": false}]}, {"id": "c15", "ty": "calc", "no": 15, "ch": 4, "q": "对同一批200 个样本进行二分类，其中实际正类20 个、负类180 个。模型甲找出10 个实际正类，并把2 个实际负类误报为正类；模型乙找出16 个实际正类，并把8 个实际负类误报为正类。 （1）分别写出TP、FN、FP、TN。（2）计算两者准确率、精确率和召回率，百分数保留两位小数。 （3）若当前任务优先减少漏掉的正类，且能接受乙的误报数量，应优先考虑哪个模型？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）甲为TP＝10、FN＝10、FP＝2、TN＝178；乙为TP＝16、FN＝4、FP＝8、TN＝172。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "（2）甲准确率94.00%、精确率83.33%、召回率50.00%；乙准确率94.00%、精确率66.67%、召回率80.00%。（3）优先考虑乙。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "准确率＝（TP＋TN）÷总数，甲为188÷200，乙也为188÷200，均为94.00%。精确率＝TP÷（TP＋FP），甲为10÷12≈83.33%，乙为16÷24≈66.67%。召回率＝TP÷（TP＋FN），甲为10÷20＝50.00%，乙为16÷20＝80.00%。两者准确率相同，但乙漏掉的正类更少，代价是误报更多，应依据任务要求权衡。", "indent": 0, "mono": false}]}, {"id": "c16", "ty": "calc", "no": 16, "ch": 4, "q": "某组产品的测量值为2、3、3、4、5、7。绘制频数直方图时，规定三个区间依次为［2，4）、［4，6）、［6，8），其中左端点计入、右端点不计入。（1）各区间频数是多少？（2）数值4 应计入哪个区间？（3）这张直方图主要展示数据的时间趋势还是数值分布？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）3、2、1。（2）［4，6）。（3）数值分布。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "［2，4）包含2、3、3，共3 个；［4，6）包含4、5，共2 个；［6，8）包含7，共1 个。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "规定区间端点的归属可以避免重复或遗漏。直方图通过分组频数显示数值分布，本题没有提供时间顺序。", "indent": 0, "mono": false}]}, {"id": "c17", "ty": "calc", "no": 17, "ch": 4, "q": "100 个样本中，实际正类5 个、负类95 个。模型把全部样本都预测为负类。请计算准确率和正类召回率，并指出该模型漏掉了多少个正类。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "准确率95%，召回率0%，漏掉5 个正类。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "预测正确的是95 个负类，准确率95÷100＝95%；找出的正类为0，召回率0÷5＝0%。", "indent": 0, "mono": false}]}, {"id": "c18", "ty": "calc", "no": 18, "ch": 4, "q": "某模型预测10 个样本为正类，其中8 个确实为正类。请计算精确率。另有2 个实际正类被漏掉，请计算召回率。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "精确率80%，召回率80%。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "TP＝8，FP＝2，FN＝2。精确率8÷10＝80%；召回率8÷（8＋2）＝80%。", "indent": 0, "mono": false}]}, {"id": "c19", "ty": "calc", "no": 19, "ch": 4, "q": "一维数据为2、4、10、12，初始簇中心为2 和12。按到中心的距离分配样本，再以每簇均值更新中心。请写出一次分配后的两个簇及更新后的中心。【绝对值距离】", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "两簇分别为｛2，4｝和｛10，12｝，新中心为3 和11。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "2、4 离中心2 较近，10、12 离中心12 较近。均值分别为（2＋4）÷2＝3、（10＋12）÷2＝11。", "indent": 0, "mono": false}]}, {"id": "c20", "ty": "calc", "no": 20, "ch": 5, "q": "某农场引入物联网系统后，每年节省用水和人工费用共18000 元，新增通信、电力与维护费用共6000 元，一次性设备和安装投入为36000 元。各年金额不变，不考虑利息、税费、残值和其他收益。（1）每年净节省多少元？（2）用每年净节省收回一次性投入，需要多少年？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）12000 元。（2）3 年。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "每年净节省＝18000－6000＝12000 元。简单回收期＝36000÷12000＝3 年。", "indent": 0, "mono": false}]}, {"id": "c21", "ty": "calc", "no": 21, "ch": 5, "q": "10 个车位传感器中，4 个报告“空闲”、6 个报告“占用”。停车场共有10 个车位。请计算空闲率；若随后2 个空闲位被占用，更新后的空闲率是多少？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "原空闲率40%，更新后20%。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "4÷10＝40%；剩余空闲位4－2＝2 个，2÷10＝20%。", "indent": 0, "mono": false}]}, {"id": "c22", "ty": "calc", "no": 22, "ch": 6, "q": "某教学系统规定，5 个验证节点中至少4 个同意才确认一条记录。甲记录获得4 票，乙记录获得3 票。哪些记录满足确认条件？如果有1 个节点离线，其余4 个均同意，是否达到门槛？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "甲满足，乙不满足；1 个节点离线时，其余4 票同意仍达到门槛。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "按本题给定的4 票门槛逐一比较即可。这是教学规则，不代表所有区块链采用同一门槛。", "indent": 0, "mono": false}]}, {"id": "c23", "ty": "calc", "no": 23, "ch": 7, "q": "两条DNA 序列已经按位置对齐：甲为ATCGGCTA，乙为ATCAGCTT，无空位。规定“序列相同比例＝相同位置的碱基数÷对齐总长度×100%”。（1）哪些位置不同？（2）相同位置有几个？ （3）序列相同比例是多少？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "第4、8 位不同；相同位置有6 个；相同比例为75%。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "逐位比较8 个位置，有6 处相同，6÷8×100%＝75%。", "indent": 0, "mono": false}]}, {"id": "c24", "ty": "calc", "no": 24, "ch": 7, "q": "两个序列已按位置对齐：甲为ATCG，乙为ATGG。计分规则为匹配加2 分、错配减1 分，无空位。请写出匹配和错配的位置，并计算总得分。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "第1、2、4 位匹配，第3 位错配，总得分5 分。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "得分为2＋2－1＋2＝5 分。", "indent": 0, "mono": false}]}, {"id": "c25", "ty": "calc", "no": 25, "ch": 8, "q": "某大模型服务在本题中按输入每1000 个Token 收费0.02 元、输出每1000 个Token 收费0.04元，按实际Token 数量计费，不向上取整。一次调用输入2000 个Token、输出500 个Token。（1）这次调用费用是多少？（2）100 次相同用量的调用共需多少元？题中价格仅用于计算练习。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）0.06 元。（2）6 元。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "输入费用＝2000÷1000×0.02＝0.04 元，输出费用＝500÷1000×0.04＝0.02 元，合计0.04＋0.02＝0.06 元。100 次费用为100×0.06＝6 元。输入与输出的单价可能不同，应分别计算后相加。", "indent": 0, "mono": false}]}, {"id": "c26", "ty": "calc", "no": 26, "ch": 8, "q": "在一个简化的文字接龙例子中，模型预测下一个Token 为“学习”“休息”“运动”的概率分别为0.5、0.3、0.2。选出“学习”后，预测再下一个Token 为“数学”“英语”的概率分别为0.6、0.4。（1）若每一步都选当前概率最大的Token，生成的两个Token 是什么？（2）按“两个Token 序列的概率＝第一个Token 的概率×在该Token 之后生成第二个Token 的条件概率”计算，“学习数学”的概率是多少？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "（1）“学习”“数学”。（2）0.3，即30%。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "第一步0.5 最大，选择“学习”；在已选出“学习”的条件下，第二步0.6 最大，选择“数学”。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "该序列的预测概率为0.5×0.6＝0.3，即30%。", "indent": 0, "mono": false}]}, {"id": "c27", "ty": "calc", "no": 27, "ch": 8, "q": "某模型一次调用的输入和输出合计最多8000 个Token。任务说明占500 个，检索材料占4500个，提问占1000 个。最多还能生成多少个Token？若希望输出2500 个，输入至少需要减少多少个？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "最多2000 个；输入至少减少500 个。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "输入共500＋4500＋1000＝6000 个，剩余8000－6000＝2000 个。为输出2500 个，需要多留500 个位置。", "indent": 0, "mono": false}]}, {"id": "a1", "ty": "app", "no": 1, "ch": 1, "q": "某团队准备使用人工智能整理一批课程资料。方案甲只保留系统生成的摘要，方案乙保留原文出处，并安排人员检查关键事实和引用。若两者生成摘要的速度相同，哪种方案更适合正式使用？请说明至少两点理由。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "方案乙更合适。保留出处便于核验摘要与原文是否一致；人工检查可以发现遗漏、错误归纳或不准确引用；团队能够明确谁负责复核和最终使用。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "人工智能生成内容仍需核验。评价方案时不仅看生成速度，还要看结果是否可追溯、可核查，以及是否具有清楚的责任分工。", "indent": 0, "mono": false}]}, {"id": "a2", "ty": "app", "no": 2, "ch": 1, "q": "人工逐份整理20 份资料，每份需12 分钟。使用人工智能后，每份生成初稿需2 分钟，人工复核需4 分钟，另需一次性设置任务20 分钟。各步骤依次完成、时间不重叠，复核后的质量达到要求。（1）两种方式各需多少分钟？（2）节省多少分钟？（3）比较工作效率时应把哪些步骤的时间计入？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "（1）人工方式240 分钟，人工智能辅助方式140 分钟。（2）节省100 分钟。（3）计入任务设置、初稿生成和人工复核的全部时间。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "人工方式为20×12＝240 分钟。人工智能辅助方式为20×（2＋4）＋20＝140 分钟，节省240－140＝100 分钟。效率评价应覆盖完整流程，人工复核也是流程的一部分。", "indent": 0, "mono": false}]}, {"id": "a3", "ty": "app", "no": 3, "ch": 2, "q": "在相同训练集和验证集上，模型甲的训练准确率为99%、验证准确率为80%，模型乙分别为93%、89%。两者运行成本相同，最终测试集尚未使用。（1）优先选择哪个模型进入最终测试？ （2）主要依据哪个集合上的表现，原因是什么？（3）测试集应在什么阶段使用？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "（1）选择乙。（2）主要依据验证集表现。乙的验证准确率为89%，高于甲的80%，且训练与验证表现差距较小。（3）完成训练和模型选择后，用测试集进行最终独立评价。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "训练准确率反映对已见数据的拟合效果，验证准确率用于比较模型对新数据的表现，测试集承担最终独立评价。", "indent": 0, "mono": false}]}, {"id": "a4", "ty": "app", "no": 4, "ch": 3, "q": "某叶片图像分析项目有两项需求：一是用方框指出病斑大致位置，二是计算病斑像素数占叶片像素数的比例。请分别指出适合采用的视觉任务，并说明第二项应统计哪些区域。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "第一项采用目标检测；第二项采用图像分割，分别得到病斑区域和叶片区域的像素数，再计算比例。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "目标检测提供位置框，图像分割提供像素区域。病斑面积比例需要像素级统计。", "indent": 0, "mono": false}]}, {"id": "a5", "ty": "app", "no": 5, "ch": 3, "q": "某果园需要统计一张照片中的成熟苹果数量。请比较“把整张照片判为有苹果”和“检测每个苹果的位置”这两种输出，说明哪一种更适合计数及原因。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "检测每个苹果的位置更适合计数，可以根据检测到的独立目标统计数量。整图分类只给出是否存在苹果的信息。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "本题用计数需求区分整图分类与目标检测的输出。", "indent": 0, "mono": false}]}, {"id": "a6", "ty": "app", "no": 6, "ch": 4, "q": "二维样本点A(5,2), B(4,1), C(9,7), D(8,5)。初始簇中心μ1=(5,2),μ2=(8,5)。进行一次K-means 迭代：先把每个样本分配到距离最近的簇中心，再用簇内样本的均值更新中心。为简化计算，直接比较欧氏距离的平方。对于两点P(p1,p2)、Q(q1,q2)，d²(P,Q)=(p1-q1)²+(p2-q2)²。（1）A、B、C、D 四个样本点应分别归入哪个簇？（2）一次迭代后，两个新的簇中心坐标分别是什么？", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "(1)计算每个样本点到两个簇中心的欧氏距离平方，并将其分配到数值较小者对应的簇。比较距离的平方与比较距离本身，得到的远近顺序相同。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "点A(5,2)：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(A, μ1) = (5-5)² + (2-2)² = 0", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(A, μ2) = (5-8)² + (2-5)² = 18", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "0 < 18，因此将A 分配到簇1。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "点B(4,1)：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(B, μ1) = (4-5)² + (1-2)² = 2", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(B, μ2) = (4-8)² + (1-5)² = 32", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "2 < 32，因此将B 分配到簇1。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "点C(9,7)：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(C, μ1) = (9-5)² + (7-2)² = 41", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(C, μ2) = (9-8)² + (7-5)² = 5", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "5 < 41，因此将C 分配到簇2。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "点D(8,5)：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(D, μ1) = (8-5)² + (5-2)² = 18", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "d²(D, μ2) = (8-8)² + (5-5)² = 0", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "0 < 18，因此将D 分配到簇2。", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "所以可得分配结果：簇1：{A(5,2), B(4,1)}  簇2：{C(9,7), D(8,5)}", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "(2)计算新的簇中心，为该簇内所有样本点的均值：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "簇1:", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "X:  (5+4)/2 = 4.5", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y:  (2+1)/2 = 1.5", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "新聚类中心是(4.5,1.5)", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "簇2：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "X：（9+8）/2 = 8.5", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "Y：（7+5）/2 = 6", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "新聚类中心是(8.5, 6)", "indent": 0, "mono": false}]}, {"id": "a7", "ty": "app", "no": 7, "ch": 4, "q": "某模型用于判断用户是否为“付费客户”（正类标记为1，负类标记为0），测试了10 个用户的结果如下：", "qblocks": [{"k": "p", "label": null, "text": "（1）请画出该模型的混淆矩阵。", "indent": 0, "mono": false}, {"k": "table", "rows": [["", "预测为正类", "预测为负类"], ["实际为正类", "", ""], ["实际为负类", "", ""]], "widths": [2.4, 2.6, 2.6], "center": true}, {"k": "p", "label": null, "text": "（2）计算该模型的准确率、错误率、精确率、召回率（以百分比表示，百分数四舍五入保留整数）。", "indent": 0, "mono": false}], "a": [{"k": "p", "label": "答案：", "text": "（1）", "indent": 0, "mono": false}, {"k": "table", "rows": [["", "预测为正类", "预测为负类"], ["实际为正类", "2", "2"], ["实际为负类", "1", "5"]], "widths": [2.4, 2.6, 2.6], "center": true}, {"k": "p", "label": null, "text": "（2）准确率：（2 + 5）/ 10 = 70%", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "错误率：（1 + 2）/ 10 = 30%（或1 - 70% = 30%）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "精确率：2 / （2 + 1）≈67%", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "召回率：2 / （2 + 2）= 50%", "indent": 0, "mono": false}]}, {"id": "a8", "ty": "app", "no": 8, "ch": 4, "q": "一个知识图谱记录了“张同学—参与—项目甲”“李同学—参与—项目乙”，两个项目的研究主题都是图像识别。（1）沿哪些关系可以查找参与图像识别项目的学生？（2）查询得到哪些学生、各参与哪个项目？", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "（1）沿“学生—参与—项目—研究主题”的关系查询。（2）张同学参与项目甲，李同学参与项目乙，两人都参与图像识别相关项目。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "查询通过项目主题关联学生，结果应保留每位学生与具体项目的对应关系。", "indent": 0, "mono": false}]}, {"id": "a9", "ty": "app", "no": 9, "ch": 5, "q": "设计一个简单的智能家居或智慧农业、智慧养殖的物联网应用示例，说明其组成要素和工作过程。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "合理即可。可从终端设备（如温度传感器、智能灯、智能插座）、网关与网络（如家庭路由器、Wi-Fi）、云平台或本地服务器、手机App 等方面进行描述，并说明“感知—传输—处理—控制执行”的基本流程。", "indent": 0, "mono": false}]}, {"id": "a10", "ty": "app", "no": 10, "ch": 5, "q": "结合“智慧城市”或“智能交通”等场景，分析物联网在该领域能够解决哪些具体问题。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "合理即可。可从提升资源利用效率、优化交通出行、提高公共安全水平、改进环境监测与治理等方面进行阐述。", "indent": 0, "mono": false}]}, {"id": "a11", "ty": "app", "no": 11, "ch": 5, "q": "结合你的专业或生活经验，谈谈物联网与人工智能、大数据等技术结合后可能带来的发展趋势和影响。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "合理即可。可讨论智能决策、预测性维护、个性化服务、新业态与新职业等方面的潜在影响。", "indent": 0, "mono": false}]}, {"id": "a12", "ty": "app", "no": 12, "ch": 5, "q": "某温室设置规则“温度高于30℃时开风机，降到28℃及以下时关风机”。温度依次为31℃、29℃、28℃，初始风机关闭。请写出每次读数后的风机状态。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "依次为开启、保持开启、关闭。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "31℃满足开启条件；29℃尚未达到关闭条件；28℃满足关闭条件。题目给出了完整的开关规则。", "indent": 0, "mono": false}]}, {"id": "a13", "ty": "app", "no": 13, "ch": 6, "q": "如何衡量一个应用领域是否需要使用区块链？", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "合理即可。", "indent": 0, "mono": false}]}, {"id": "a14", "ty": "app", "no": 14, "ch": 6, "q": "区块链技术在农业领域有哪些具体应用？请举例说明。", "qblocks": [], "a": [{"k": "p", "label": "解析：", "text": "合理即可。", "indent": 0, "mono": false}]}, {"id": "a15", "ty": "app", "no": 15, "ch": 6, "q": "某教学用智能合约规定，“货物已签收”和“运输记录中的最高温度不超过8℃”两个条件同时满足才付款。甲已签收、最高温度6℃；乙已签收、最高温度10℃；丙未签收、最高温度5℃。 （1）哪些批次满足付款条件？（2）对未满足的批次，分别指出缺少哪个条件。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "甲满足。乙的温度超过8℃，丙尚未签收。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "逐项检查两个条件：甲两项均满足，乙温度条件不满足，丙签收条件不满足。", "indent": 0, "mono": false}]}, {"id": "a16", "ty": "app", "no": 16, "ch": 6, "q": "两家企业共享运输记录，希望发现后续擅自改动，同时又不希望向公众开放客户名单。请分别说明应关注账本的哪两类设计。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "使用哈希、签名和共同核验等措施记录并发现改动；设置参与及查询权限，限定哪些机构或人员可查看客户数据。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "数据防篡改与访问权限是两项不同的设计任务，应分别处理。", "indent": 0, "mono": false}]}, {"id": "a17", "ty": "app", "no": 17, "ch": 7, "q": "已知DNA 序列S1：ACGTA，序列S2：ATCTA，采用计分规则：匹配+ 3 分、错配- 1 分、空位- 2 分，按比对方式（S1：A-CGTA；S2：ATC-TA）计算总得分，并写出详细计算过程。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "步骤1 明确对齐关系（对齐后长度为6，需逐位对应）：", "indent": 0, "mono": false}, {"k": "table", "rows": [["位置", "1", "2", "3", "4", "5", "6"], ["S1", "A", "-", "C", "G", "T", "A"], ["S2", "A", "T", "C", "-", "T", "A"]], "widths": [1.8, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2], "center": true}, {"k": "p", "label": null, "text": "步骤2：逐位判断类型并计分", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置1：S1=A，S2=A →匹配→得分：+3", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置2：S1=-（空位），S2=T →空位→得分：-2", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置3：S1=C，S2=C →匹配→得分：+3", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置4：S1=G，S2=-（空位）→空位→得分：-2", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置5：S1=T，S2=T →匹配→得分：+3", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "位置6：S1=A，S2=A →匹配→得分：+3", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "步骤3：计算总得分", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "总得分= 各位置得分之和= 3 + (-2) + 3 + (-2) + 3 + 3= 3 - 2 + 3 - 2 + 3 + 3= 8 分", "indent": 0, "mono": false}]}, {"id": "a18", "ty": "app", "no": 18, "ch": 7, "q": "已知DNA 序列A T C G G G C T A G T 和A G C G C T G G T，对它们进行序列比对，以下三种给定比对方式中哪种得分最高？（计分规则：匹配+ 3 分、错配- 1 分、空位- 2 分）组一：A T C G G G C T A G T/A G C G - - C T G G T；组二：A T C G G G C T A G T/A G CG - C - T G G T；组三：A T C G G G C T A G T/A G C G - C T G - G T。", "qblocks": [], "a": [{"k": "p", "label": "答案：", "text": "", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "明确每组的对齐关系（按顺序逐位对应，空位单独标注），再逐位判断类型并累加得分：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "组一：A T C G G G C T A G T", "indent": 0, "mono": true}, {"k": "p", "label": null, "text": "A G C G - - C T G G T", "indent": 1, "mono": true}, {"k": "p", "label": null, "text": "对齐长度= 11，逐位对应如下：组一总得分  = 3 -1 +3 +3 -2 -2 +3 +3 -1 +3 +3 =  15 分", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "组二：A T C G G G C T A G T", "indent": 0, "mono": true}, {"k": "p", "label": null, "text": "A G C G - C - T G G T", "indent": 1, "mono": true}, {"k": "p", "label": null, "text": "对齐长度= 11，逐位对应如下：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "组二总得分  = 3 -1 +3 +3 -2 -1 -2 +3 -1 +3 +3 =  11 分", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "组三：A T C G G G C T A G T", "indent": 0, "mono": true}, {"k": "p", "label": null, "text": "A G C G - C T G - G T", "indent": 1, "mono": true}, {"k": "p", "label": null, "text": "对齐长度= 11，逐位对应如下：", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "组三总得分  = 3 -1 +3 +3 -2 -1 -1 -1 -2 +3 +3=  7 分", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "三、最优策略判断", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "三组总得分对比：组一（15 分）> 组二（11 分）> 组三（7 分）", "indent": 0, "mono": false}, {"k": "p", "label": null, "text": "结论：在给定的三种比对方式中，组一得分最高。", "indent": 0, "mono": false}]}, {"id": "a19", "ty": "app", "no": 19, "ch": 8, "q": "一个智能体受托整理三份文件并生成汇总表。请按“理解任务、调用工具、检查结果”三个环节，说明合理的工作流程。", "qblocks": [], "a": [{"k": "p", "label": "参考答案：", "text": "先明确要汇总的字段和输出要求；调用文件读取或表格工具提取并整理数据；核对三份文件是否都已处理、字段是否对应，最后输出汇总表。", "indent": 0, "mono": false}, {"k": "p", "label": "解析：", "text": "智能体把语言理解与实际工具操作组织为完成任务的流程。", "indent": 0, "mono": false}]}];</script>
+<script>
+(function(){
+'use strict';
+var KEY='aiq_v2';
+var QUIZ=window.__QUIZ__||[];
+var BIG=window.__BIG__||[];
+var CH=[{n:1,name:'绪论'},{n:2,name:'机器学习'},{n:3,name:'计算机视觉'},{n:4,name:'大数据分析'},{n:5,name:'物联网'},{n:6,name:'区块链'},{n:7,name:'生物信息学'},{n:8,name:'大模型'}];
+var TYPE={single:'单选题',judge:'判断题',fill:'填空题'};
+var BIGTYPE={short:'简答题',calc:'计算题',app:'应用题'};
+var $=function(id){return document.getElementById(id)};
+var state=load();
+function defaults(){return {wrong:{},fav:{},seen:{},ok:{},pos:{},read:{},cfg:{auto:true,delay:900},last:null}}
+function load(){
+  try{
+    var o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('aiq_v1')||'null')||{};var d=defaults();
+    return {wrong:o.wrong||{},fav:o.fav||{},seen:o.seen||{},ok:o.ok||{},pos:o.pos||{},read:o.read||{},cfg:Object.assign(d.cfg,o.cfg||{}),last:o.last||null};
+  }catch(e){return defaults()}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function modeTitle(mode){
+  if(mode==='single')return '单选题'; if(mode==='judge')return '判断题'; if(mode==='fill')return '填空题';
+  if(mode==='random')return '随机抽题'; if(mode==='wrong')return '错题本'; if(mode==='fav')return '收藏';
+  if(mode.indexOf('ch:')===0){var n=+mode.slice(3);var c=CH[n-1];return '第'+n+'章 '+(c?c.name:'')}
+  return '练习';
+}
+function listFor(mode){
+  if(mode==='single')return QUIZ.filter(function(q){return q.ty==='single'});
+  if(mode==='judge')return QUIZ.filter(function(q){return q.ty==='judge'});
+  if(mode==='fill')return QUIZ.filter(function(q){return q.ty==='fill'});
+  if(mode==='random'){
+    var s1=shuffle(QUIZ.filter(function(q){return q.ty==='single'})).slice(0,20);
+    var s2=shuffle(QUIZ.filter(function(q){return q.ty==='judge'})).slice(0,10);
+    var s3=shuffle(QUIZ.filter(function(q){return q.ty==='fill'})).slice(0,5);
+    return shuffle(s1.concat(s2,s3));
+  }
+  if(mode.indexOf('ch:')===0)return QUIZ.filter(function(q){return q.ch===+mode.slice(3)});
+  if(mode==='wrong')return QUIZ.filter(function(q){return !!state.wrong[q.id]});
+  if(mode==='fav')return QUIZ.filter(function(q){return !!state.fav[q.id]});
+  return [];
+}
+function bigFor(ty){return BIG.filter(function(x){return x.ty===ty})}
+var session=null,answered=false,timer=null,bigObs=null;
+
+/* ---------- screens ---------- */
+function show(id){
+  ['home','quiz','chapters','done','big'].forEach(function(s){$(s).classList.toggle('active',s===id)});
+  window.scrollTo(0,0);
+}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},1500)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- home ---------- */
+function updateHome(){
+  var total=QUIZ.length, seen=0, ok=0;
+  QUIZ.forEach(function(q){if(state.seen[q.id]){seen++; if(state.ok[q.id]) ok++}});
+  $('homeStat').innerHTML='';
+  var c1=document.createElement('span');c1.className='chip';c1.textContent='客观题 '+seen+' / '+total;$('homeStat').appendChild(c1);
+  if(seen){var c2=document.createElement('span');c2.className='chip plain';c2.textContent='正确率 '+Math.round(ok/seen*100)+'%';$('homeStat').appendChild(c2)}
+  ['single','judge','fill'].forEach(function(tp){
+    var list=QUIZ.filter(function(q){return q.ty===tp});var s=0;
+    list.forEach(function(q){if(state.seen[q.id])s++});
+    $('i_'+tp).textContent='已刷 '+s+' / '+list.length;
+    $('bar_'+tp).style.width=(list.length?Math.round(s/list.length*100):0)+'%';
+  });
+  ['short','calc','app'].forEach(function(ty){
+    var list=bigFor(ty);var s=0;
+    list.forEach(function(x){if(state.read[x.id])s++});
+    $('ib_'+ty).textContent='已看 '+s+' / '+list.length;
+    $('bb_'+ty).style.width=(list.length?Math.round(s/list.length*100):0)+'%';
+  });
+  $('cWrong').textContent=Object.keys(state.wrong).length+' 题';
+  $('cFav').textContent=Object.keys(state.fav).length+' 题';
+  var rb=$('resumeBtn');
+  if(state.last&&state.last.mode&&state.last.mode!=='random'&&state.last.mode!=='wrong'&&state.last.mode!=='fav'){
+    var m=state.last.mode;var list=listFor(m);
+    if(list.length&&(state.pos[m]||0)>0&&(state.pos[m]||0)<list.length){
+      var i=state.pos[m];rb.hidden=false;
+      rb.innerHTML='<span>继续上次 · '+modeTitle(m)+'</span><span class="go">第 '+(i+1)+' / '+list.length+' 题 ›</span>';
+      rb.onclick=function(){startSession(m,true)};
+    }else rb.hidden=true;
+  }else rb.hidden=true;
+}
+
+/* ---------- chapters ---------- */
+function updateChapters(){
+  var box=$('chlist');box.innerHTML='';
+  CH.forEach(function(c){
+    var all=QUIZ.filter(function(q){return q.ch===c.n});
+    var s=0;all.forEach(function(q){if(state.seen[q.id])s++});
+    var btn=document.createElement('button');btn.className='chcard';
+    btn.innerHTML='<div class="num">'+c.n+'</div><div class="grow"><b>第'+c.n+'章 '+c.name+'</b><i>'+all.length+' 题 · 已刷 '+s+'</i><div class="bar"><span style="width:'+(all.length?Math.round(s/all.length*100):0)+'%"></span></div></div><em>›</em>';
+    btn.onclick=function(){startSession('ch:'+c.n)};
+    box.appendChild(btn);
+  });
+}
+
+/* ---------- objective session ---------- */
+function startSession(mode,resume){
+  var list=listFor(mode);
+  if(!list.length){toast(mode==='wrong'?'错题本是空的，先去刷题吧':'还没有收藏题目');return}
+  var p=(mode==='random'||mode==='wrong'||mode==='fav')?0:(state.pos[mode]||0);
+  if(p>=list.length)p=0;
+  session={mode:mode,list:list,idx:p,results:{}};
+  state.pos[mode]=p;state.last={mode:mode,idx:p};save();
+  show('quiz');render();
+}
+function clearTimer(){if(timer){clearTimeout(timer);timer=null}}
+
+function render(){
+  clearTimer();
+  var q=session.list[session.idx];answered=false;
+  $('qMode').textContent=modeTitle(session.mode);
+  $('qCnt').textContent=(session.idx+1)+' / '+session.list.length;
+  $('pfill').style.width=Math.round((session.idx+1)/session.list.length*100)+'%';
+  $('starBtn').classList.toggle('on',!!state.fav[q.id]);
+  $('starBtn').textContent=state.fav[q.id]?'★':'☆';
+  $('qType').textContent=TYPE[q.ty];
+  $('qCh').textContent='第'+q.ch+'章';
+  $('qCh').className='dim';
+  $('qInputHint').hidden=true;
+  buildBody(q);
+  $('fb').hidden=true;$('fb').className='fb';$('fb').innerHTML='';
+  $('nextBtn').hidden=true;$('nextBtn').textContent='下一题';
+  $('autobar').hidden=true;$('autofill').style.width='0';$('autotip').hidden=true;
+  updateSess();
+  window.scrollTo(0,0);
+}
+function updateSess(){
+  if(!session){return}
+  var ok=0,bad=0;
+  for(var k in session.results){if(session.results[k])ok++;else bad++}
+  var n=ok+bad;
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sRate').textContent=n?Math.round(ok/n*100)+'%':'—';
+}
+function buildBody(q){
+  var body=$('qBody'),opts=$('qOpts'),fw=$('qInputWrap');
+  body.innerHTML='';opts.innerHTML='';opts.className='opts';fw.hidden=true;
+  var qt=document.createElement('div');qt.className='qtext';
+  var parts=q.q.split(/(_{2,})/);
+  parts.forEach(function(p){if(/^_{2,}$/.test(p)){var sp=document.createElement('span');sp.className='blank';sp.textContent=p;qt.appendChild(sp)}else{qt.appendChild(document.createTextNode(p))}});
+  body.appendChild(qt);
+  if(q.ty==='single'){
+    ['A','B','C','D'].forEach(function(L,i){
+      var b=document.createElement('button');b.className='opt';b.type='button';
+      var k=document.createElement('span');k.className='k';k.textContent=L;
+      var t=document.createElement('span');t.textContent=q.opts[i];
+      b.appendChild(k);b.appendChild(t);
+      b.onclick=function(){pickSingle(L,b)};
+      opts.appendChild(b);
+    });
+  }else if(q.ty==='judge'){
+    opts.className='judge';
+    [['正确','✓'],['错误','✕']].forEach(function(pair){
+      var b=document.createElement('button');b.className='jbtn';b.type='button';
+      var s=document.createElement('span');s.className='sym';s.textContent=pair[1];
+      b.appendChild(s);b.appendChild(document.createTextNode(pair[0]));
+      b.onclick=function(){pickJudge(pair[0],b)};
+      opts.appendChild(b);
+    });
+  }else{
+    fw.hidden=false;$('qInputHint').hidden=false;var inp=$('qInput'),sb=$('qSubmit');
+    inp.value='';inp.disabled=false;sb.disabled=false;inp.className='';
+    inp.onkeydown=function(e){if(e.key==='Enter'){if(e.isComposing||e.keyCode===229)return;e.preventDefault();if(!answered)submitFill();else next(true)}};
+    sb.onclick=submitFill;
+    if(window.matchMedia&&window.matchMedia('(min-width:700px)').matches)setTimeout(function(){try{inp.focus()}catch(e){}},60);
+  }
+}
+function markSingle(L){
+  var q=session.list[session.idx];var all=$('qOpts').children;
+  for(var i=0;i<all.length;i++){var c='ABCD'[i];
+    if(c===q.ans)all[i].classList.add('right');
+    else if(c===L)all[i].classList.add('wrong');
+    else all[i].classList.add('dim');
+    all[i].disabled=true;
+  }
+}
+function pickSingle(L){ if(answered)return; answered=true; var q=session.list[session.idx]; var ok=L===q.ans; markSingle(L); finish(ok,q); }
+function pickJudge(v){
+  if(answered)return;answered=true;var q=session.list[session.idx];var ok=v===q.ans;
+  var all=$('qOpts').children;
+  for(var i=0;i<all.length;i++){var val=i===0?'正确':'错误';
+    if(val===q.ans)all[i].classList.add('right'); else if(val===v)all[i].classList.add('wrong'); else all[i].classList.add('dim');
+    all[i].disabled=true;
+  }
+  finish(ok,q);
+}
+function submitFill(){
+  if(answered)return;var q=session.list[session.idx];
+  var inp=$('qInput'),val=inp.value.trim();
+  if(!val){inp.focus();inp.style.borderColor='#d6444a';setTimeout(function(){inp.style.borderColor=''},900);return}
+  answered=true;var ok=judgeFill(val,q.ans);
+  inp.disabled=true;$('qSubmit').disabled=true;inp.className=ok?'good':'bad';
+  finish(ok,q);
+}
+function finish(ok,q){
+  state.seen[q.id]=1;
+  if(ok){state.ok[q.id]=1; if(session.mode==='wrong')delete state.wrong[q.id];}
+  else{delete state.ok[q.id];state.wrong[q.id]=1;}
+  session.results[q.id]=ok;save();
+  updateSess();
+  var fb=$('fb');fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');
+  var t=document.createElement('span');t.className='t';t.textContent=ok?'回答正确':'回答错误';fb.appendChild(t);
+  if(q.ty==='single'){
+    var a=document.createElement('span');a.className='ans';
+    a.innerHTML='<small>正确答案</small>'+q.ans+'．'+esc(q.opts['ABCD'.indexOf(q.ans)]);
+    fb.appendChild(a);
+  }else if(q.ty==='judge'){
+    var a2=document.createElement('span');a2.className='ans';a2.innerHTML='<small>正确答案</small>'+q.ans;fb.appendChild(a2);
+  }else{
+    var a3=document.createElement('span');a3.className='ans';a3.innerHTML='<small>参考答案</small>'+esc(q.ans);fb.appendChild(a3);
+  }
+  $('nextBtn').hidden=false;
+  $('nextBtn').textContent=(session.idx+1>=session.list.length)?'完成本轮':'下一题';
+  if(state.cfg.auto){
+    var d=state.cfg.delay||900;
+    $('autobar').hidden=false;$('autotip').hidden=false;$('autotip').textContent='即将自动进入下一题…';
+    var bar=$('autofill');bar.style.transition='none';bar.style.width='0';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transition='width '+d+'ms linear';bar.style.width='100%'})});
+    timer=setTimeout(function(){next()},d);
+  }
+}
+function next(){
+  if(!answered)return;
+  clearTimer();
+  if(session.idx+1>=session.list.length){finishRound();return}
+  session.idx++;state.pos[session.mode]=session.idx;state.last={mode:session.mode,idx:session.idx};save();
+  render();
+}
+function finishRound(){
+  clearTimer();
+  var total=session.list.length,ans=0,cor=0;
+  session.list.forEach(function(q){if(q.id in session.results){ans++;if(session.results[q.id])cor++}});
+  $('doneTitle').textContent='本轮完成';
+  $('doneSub').textContent=modeTitle(session.mode)+' · 共 '+total+' 题';
+  $('dnTotal').textContent=ans;$('dnOk').textContent=cor;$('dnRate').textContent=ans?Math.round(cor/ans*100)+'%':'—';
+  show('done');updateHome();
+}
+
+/* ---------- big questions (read only) ---------- */
+var bigTy='short';
+function openBig(ty){
+  bigTy=ty;renderBig();show('big');
+}
+function renderBig(){
+  if(bigObs){bigObs.disconnect();bigObs=null}
+  var list=bigFor(bigTy);
+  var seen=0;list.forEach(function(x){if(state.read[x.id])seen++});
+  $('bigTitle').textContent=BIGTYPE[bigTy];
+  $('bigCnt').textContent='已看 '+seen+' / '+list.length+' 题 · 含答案';
+  document.querySelectorAll('#bigTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.ty===bigTy)});
+  var box=$('bigList');box.innerHTML='';
+  list.forEach(function(x,idx){
+    var card=document.createElement('div');card.className='bigcard';card.setAttribute('data-id',x.id);
+    var head=document.createElement('div');head.className='bq';
+    head.innerHTML='<span class="bn">'+x.no+'.</span> '+esc(x.q);
+    card.appendChild(head);
+    (x.qblocks||[]).forEach(function(b){
+      if(b.k==='table'){card.appendChild(mkTable(b.rows));}
+      else{var p=document.createElement('p');p.className='bqp';p.textContent=b.text;card.appendChild(p)}
+    });
+    var aw=document.createElement('div');aw.className='ba';
+    var hasLab=false;(x.a||[]).forEach(function(b){if(b.label)hasLab=true});
+    if(!hasLab){var tag=document.createElement('div');tag.className='batag';tag.textContent='参考答案';aw.appendChild(tag)}
+    (x.a||[]).forEach(function(b){
+      if(b.k==='table'){aw.appendChild(mkTable(b.rows));return}
+      var p=document.createElement('p');p.className='bap'+(b.indent?' ind':'')+(b.mono?' mono':'');
+      if(b.label){var lb=document.createElement('b');lb.textContent=b.label;p.appendChild(lb)}
+      p.appendChild(document.createTextNode(b.text||''));
+      aw.appendChild(p);
+    });
+    card.appendChild(aw);
+    box.appendChild(card);
+  });
+  if('IntersectionObserver' in window){
+    bigObs=new IntersectionObserver(function(entries){
+      var changed=false;
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id=en.target.getAttribute('data-id');
+          if(!state.read[id]){state.read[id]=1;changed=true}
+          bigObs.unobserve(en.target);
+        }
+      });
+      if(changed){
+        save();
+        var n=0;bigFor(bigTy).forEach(function(x){if(state.read[x.id])n++});
+        $('bigCnt').textContent='已看 '+n+' / '+bigFor(bigTy).length+' 题 · 含答案';
+      }
+    },{threshold:0.25});
+    Array.prototype.forEach.call(box.children,function(c){bigObs.observe(c)});
+  }else{
+    list.forEach(function(x){state.read[x.id]=1});save();
+  }
+}
+function mkTable(rows){
+  var t=document.createElement('table');t.className='btable';
+  rows.forEach(function(r,ri){
+    var tr=document.createElement('tr');
+    r.forEach(function(c){var td=document.createElement(ri===0?'th':'td');td.textContent=c;tr.appendChild(td)});
+    t.appendChild(tr);
+  });
+  return t;
+}
+
+/* ---------- fill judge ---------- */
+function nrm(s){return String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/[，,。.；;、\/\\（）()【】\[\]{}"'“”‘’]/g,'')}
+function variants(part){
+  var v={};function add(x){x=nrm(x);if(x)v[x]=1}
+  add(part);
+  add(part.replace(/[（(][^）)]*[）)]/g,''));
+  var re=/[（(]([^）)]*)[）)]/g,m;
+  while((m=re.exec(part))){var c=m[1].replace(/^或/,'');add(c);c.split(/[\/或、]/).forEach(add)}
+  part.split(/[\/／]|或/).forEach(add);
+  return v;
+}
+function judgeFill(input,ans){
+  var up=String(input).trim();if(!up)return false;
+  var parts=String(ans).split(/[;；、]/).map(function(s){return s.trim()}).filter(Boolean);
+  var uWhole=nrm(up);
+  if(parts.length<=1){return !!variants(ans)[uWhole]}
+  var ups=up.split(/[;；,，、\s]+/).filter(Boolean);
+  if(ups.length===parts.length){return parts.every(function(p,i){return !!variants(p)[nrm(ups[i])]})}
+  return nrm(parts.join(''))===uWhole||!!variants(ans)[uWhole];
+}
+
+/* ---------- settings ---------- */
+function syncSettings(){$('swAuto').checked=!!state.cfg.auto;document.querySelectorAll('#segDelay button').forEach(function(b){b.classList.toggle('on',+b.dataset.d===(+state.cfg.delay))})}
+function clearModule(key){
+  var label={single:'单选题',judge:'判断题',fill:'填空题',short:'简答题',calc:'计算题',app:'应用题',wrong:'错题本',fav:'收藏'}[key];
+  if(!confirm('确定清除「'+label+'」的进度吗？\n只影响该模块，其他模块不受影响。'))return;
+  if(key==='single'||key==='judge'||key==='fill'){
+    QUIZ.forEach(function(q){if(q.ty===key){delete state.seen[q.id];delete state.ok[q.id];delete state.wrong[q.id]}});
+    delete state.pos[key];
+    if(state.last&&state.last.mode===key)state.last=null;
+  }else if(key==='short'||key==='calc'||key==='app'){
+    BIG.forEach(function(x){if(x.ty===key)delete state.read[x.id]});
+  }else if(key==='wrong'){state.wrong={};}
+  else if(key==='fav'){state.fav={};}
+  save();updateHome();toast('已清除「'+label+'」的进度');
+}
+
+/* ---------- events ---------- */
+function goHome(){clearTimer();if(bigObs){bigObs.disconnect();bigObs=null}show('home');updateHome()}
+$('resumeBtn').hidden=true;
+$('qBack').onclick=goHome;
+$('backCh').onclick=goHome;
+$('bigBack').onclick=goHome;
+$('homeBack').onclick=goHome;
+$('starBtn').onclick=function(){
+  if(!session)return;var q=session.list[session.idx];
+  if(state.fav[q.id]){delete state.fav[q.id]}else{state.fav[q.id]=1}
+  save();this.classList.toggle('on',!!state.fav[q.id]);this.textContent=state.fav[q.id]?'★':'☆';
+  toast(state.fav[q.id]?'已收藏':'已取消收藏');
+};
+$('nextBtn').onclick=function(){next()};
+document.querySelectorAll('[data-mode]').forEach(function(el){
+  el.onclick=function(){
+    var m=el.getAttribute('data-mode');
+    if(m==='chapter'){updateChapters();show('chapters');return}
+    startSession(m);
+  };
+});
+document.querySelectorAll('[data-big]').forEach(function(el){
+  el.onclick=function(){openBig(el.getAttribute('data-big'))};
+});
+document.querySelectorAll('#bigTabs button').forEach(function(b){
+  b.onclick=function(){if(b.dataset.ty===bigTy)return;bigTy=b.dataset.ty;renderBig();window.scrollTo(0,0)};
+});
+$('gearBtn').onclick=function(){syncSettings();$('mask').classList.add('show')};
+$('mask').onclick=function(e){if(e.target===this)this.classList.remove('show')};
+$('closeSet').onclick=function(){$('mask').classList.remove('show')};
+$('swAuto').onchange=function(){state.cfg.auto=this.checked;save()};
+document.querySelectorAll('#segDelay button').forEach(function(b){b.onclick=function(){state.cfg.delay=+b.dataset.d;save();syncSettings()}});
+document.querySelectorAll('#clearGrid button').forEach(function(b){
+  b.onclick=function(){clearModule(b.getAttribute('data-clear'))};
+});
+$('resetAll').onclick=function(){
+  if(confirm('确定清空全部学习记录吗？错题本、收藏、大题已看和刷题进度都会清除。')){
+    state=defaults();save();syncSettings();$('mask').classList.remove('show');goHome();toast('已清空全部记录');
+  }
+};
+/* keyboard */
+document.addEventListener('keydown',function(e){
+  if($('mask').classList.contains('show'))return;
+  if(!$('quiz').classList.contains('active'))return;
+  var q=session?session.list[session.idx]:null;if(!q)return;
+  var k=e.key;
+  if(q.ty==='fill'){
+    if(k==='Enter'){if(!answered){e.preventDefault();submitFill()}else{e.preventDefault();next()}}
+    return;
+  }
+  if(!answered){
+    if(q.ty==='single'){
+      var idx=-1;
+      if(/^[a-dA-D]$/.test(k))idx='abcd'.indexOf(k.toLowerCase());
+      if(/^[1-4]$/.test(k))idx=+k-1;
+      if(idx>=0){e.preventDefault();pickSingle('ABCD'[idx])}
+    }else if(q.ty==='judge'){
+      if(k==='1'||k==='ArrowLeft'){e.preventDefault();pickJudge('正确')}
+      else if(k==='2'||k==='ArrowRight'){e.preventDefault();pickJudge('错误')}
+    }
+  }else if(k==='Enter'||k===' '||k==='ArrowRight'){e.preventDefault();next()}
+});
+/* boot */
+updateHome();
+var h=location.hash||'';
+var m=h.match(/^#play=(.+)$/);
+if(m){var mode=decodeURIComponent(m[1]);if(mode&&listFor(mode).length)startSession(mode)}
+var mb=h.match(/^#big=(short|calc|app)$/);
+if(mb&&bigFor(mb[1]).length)openBig(mb[1]);
+})();
+
+</script>
+</body>
+</html>
